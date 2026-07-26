@@ -1,0 +1,162 @@
+bps_kode_kabupaten_kota,bps_nama_kabupaten_kota,tahun,hls,pengeluaran_ribu_rp,rls,uhh,pengeluaran_dikoreksi,ipm_komposit,sumber_ipm
+1101,Kabupaten Simeulue,2018,13.25,6824,9.07,65,FALSE,64.74,Resmi BPS
+1101,Kabupaten Simeulue,2019,13.51,7210,9.08,65.22,FALSE,65.7,Resmi BPS
+1101,Kabupaten Simeulue,2020,13.76,7085,9.34,65.26,FALSE,66.03,Resmi BPS
+1101,Kabupaten Simeulue,2021,13.9,7148,9.48,65.28,FALSE,66.41,Resmi BPS
+1101,Kabupaten Simeulue,2022,14.08,7371,9.73,65.48,FALSE,67.27,Resmi BPS
+1101,Kabupaten Simeulue,2023,14.28,7686,9.81,69.57,FALSE,69.98,Resmi BPS
+1101,Kabupaten Simeulue,2024,14.53,8106,9.89,69.69,FALSE,70.95213139,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2018,14.29,8506,8.05,67.16,FALSE,68.02,Resmi BPS
+1102,Kabupaten Aceh Singkil,2019,14.3,8715,8.52,67.36,FALSE,68.91,Resmi BPS
+1102,Kabupaten Aceh Singkil,2020,14.31,8707,8.53,67.39,FALSE,68.94,Resmi BPS
+1102,Kabupaten Aceh Singkil,2021,14.32,8776,8.68,67.43,FALSE,69.22,Resmi BPS
+1102,Kabupaten Aceh Singkil,2022,14.34,8994,8.69,67.65,FALSE,69.62,Resmi BPS
+1102,Kabupaten Aceh Singkil,2023,14.35,9374,8.7,69.85,FALSE,71.14,Resmi BPS
+1102,Kabupaten Aceh Singkil,2024,14.36,9862,8.72,69.96,FALSE,71.75642091,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2018,14.15,7891,8.38,64.02,FALSE,65.92,Resmi BPS
+1103,Kabupaten Aceh Selatan,2019,14.41,8187,8.59,64.27,FALSE,66.9,Resmi BPS
+1103,Kabupaten Aceh Selatan,2020,14.42,8089,8.87,64.35,FALSE,67.12,Resmi BPS
+1103,Kabupaten Aceh Selatan,2021,14.6,8221,8.88,64.4,TRUE,67.44,Resmi BPS
+1103,Kabupaten Aceh Selatan,2022,14.69,8353,8.89,64.64,FALSE,67.87,Resmi BPS
+1103,Kabupaten Aceh Selatan,2023,14.7,8712,8.91,70.33,FALSE,71.14,Resmi BPS
+1103,Kabupaten Aceh Selatan,2024,14.71,9190,8.92,70.49,FALSE,71.81905706,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2018,13.98,7685,9.64,67.77,FALSE,68.67,Resmi BPS
+1104,Kabupaten Aceh Tenggara,2019,13.99,8067,9.65,68.04,FALSE,69.36,Resmi BPS
+1104,Kabupaten Aceh Tenggara,2020,14,8118.666667,9.66,68.14,TRUE,69.37,Resmi BPS
+1104,Kabupaten Aceh Tenggara,2021,14.01,8170.333333,9.67,68.22,TRUE,69.44,Resmi BPS
+1104,Kabupaten Aceh Tenggara,2022,14.26,8222,9.92,68.48,FALSE,70.32,Resmi BPS
+1104,Kabupaten Aceh Tenggara,2023,14.27,8566,10.09,72.62,FALSE,72.93,Resmi BPS
+1104,Kabupaten Aceh Tenggara,2024,14.47,8876,10.1,72.75,FALSE,73.59232917,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2018,13.01,8252,7.85,68.44,FALSE,66.82,Resmi BPS
+1105,Kabupaten Aceh Timur,2019,13.02,8600,7.86,68.67,FALSE,67.39,Resmi BPS
+1105,Kabupaten Aceh Timur,2020,13.03,8489,8.15,68.72,FALSE,67.63,Resmi BPS
+1105,Kabupaten Aceh Timur,2021,13.04,8577,8.21,68.74,FALSE,67.83,Resmi BPS
+1105,Kabupaten Aceh Timur,2022,13.06,9127,8.32,68.94,FALSE,68.72,Resmi BPS
+1105,Kabupaten Aceh Timur,2023,13.07,9436,8.47,72.13,FALSE,70.73,Resmi BPS
+1105,Kabupaten Aceh Timur,2024,13.08,9889,8.48,72.24,FALSE,71.29331773,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2018,14.25,10394,9.68,68.62,FALSE,72.64,Resmi BPS
+1106,Kabupaten Aceh Tengah,2019,14.26,10782,9.69,68.82,FALSE,73.14,Resmi BPS
+1106,Kabupaten Aceh Tengah,2020,14.27,10673,9.85,68.85,FALSE,73.24,Resmi BPS
+1106,Kabupaten Aceh Tengah,2021,14.28,10815,9.86,68.86,TRUE,73.37,Resmi BPS
+1106,Kabupaten Aceh Tengah,2022,14.61,10957,9.87,69.05,FALSE,73.95,Resmi BPS
+1106,Kabupaten Aceh Tengah,2023,14.85,11323,9.89,72.93,FALSE,76.45,Resmi BPS
+1106,Kabupaten Aceh Tengah,2024,15.03,11805,10.03,73.04,FALSE,77.27214298,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2018,14.58,9134,9.08,67.72,FALSE,70.47,Resmi BPS
+1107,Kabupaten Aceh Barat,2019,14.59,9692,9.09,67.93,FALSE,71.22,Resmi BPS
+1107,Kabupaten Aceh Barat,2020,14.6,9516,9.37,67.98,FALSE,71.38,Resmi BPS
+1107,Kabupaten Aceh Barat,2021,14.61,9593,9.55,67.99,FALSE,71.67,Resmi BPS
+1107,Kabupaten Aceh Barat,2022,14.63,9775,9.87,68.19,FALSE,72.34,Resmi BPS
+1107,Kabupaten Aceh Barat,2023,14.64,10085,9.98,71.89,FALSE,74.62,Resmi BPS
+1107,Kabupaten Aceh Barat,2024,14.93,10548,9.99,72.03,FALSE,75.45139042,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2018,14.7,9192,10.14,69.59,FALSE,72.73,Resmi BPS
+1108,Kabupaten Aceh Besar,2019,14.71,9661,10.31,69.77,FALSE,73.55,Resmi BPS
+1108,Kabupaten Aceh Besar,2020,14.72,9641,10.32,69.78,FALSE,73.56,Resmi BPS
+1108,Kabupaten Aceh Besar,2021,14.73,9644,10.33,69.79,FALSE,73.58,Resmi BPS
+1108,Kabupaten Aceh Besar,2022,14.75,9894,10.35,69.99,FALSE,74,Resmi BPS
+1108,Kabupaten Aceh Besar,2023,14.76,10309,10.36,73.11,FALSE,75.98,Resmi BPS
+1108,Kabupaten Aceh Besar,2024,14.77,10810,10.37,73.24,FALSE,76.57430241,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2018,14.44,9492,8.81,66.68,FALSE,69.93,Resmi BPS
+1109,Kabupaten Pidie,2019,14.45,9824,8.82,66.89,FALSE,70.41,Resmi BPS
+1109,Kabupaten Pidie,2020,14.46,9816,8.99,66.94,FALSE,70.63,Resmi BPS
+1109,Kabupaten Pidie,2021,14.47,10013.5,9,66.95,TRUE,70.7,Resmi BPS
+1109,Kabupaten Pidie,2022,14.49,10211,9.02,67.15,FALSE,71.2,Resmi BPS
+1109,Kabupaten Pidie,2023,14.5,10584,9.03,69.88,FALSE,72.95,Resmi BPS
+1109,Kabupaten Pidie,2024,14.52,11187,9.04,69.99,FALSE,73.59906704,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2018,14.81,8378,9.17,70.92,FALSE,71.37,Resmi BPS
+1110,Kabupaten Bireuen,2019,14.82,8889,9.27,71.16,FALSE,72.27,Resmi BPS
+1110,Kabupaten Bireuen,2020,14.83,8857,9.28,71.22,FALSE,72.28,Resmi BPS
+1110,Kabupaten Bireuen,2021,14.84,8867,9.29,71.26,FALSE,72.33,Resmi BPS
+1110,Kabupaten Bireuen,2022,14.86,9438,9.31,71.48,FALSE,73.16,Resmi BPS
+1110,Kabupaten Bireuen,2023,14.87,9758,9.32,73.66,FALSE,74.56,Resmi BPS
+1110,Kabupaten Bireuen,2024,14.88,10150,9.59,73.82,FALSE,75.386679,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2018,14.68,7919,8.11,68.61,FALSE,68.36,Resmi BPS
+1111,Kabupaten Aceh Utara,2019,14.69,8189,8.46,68.79,FALSE,69.22,Resmi BPS
+1111,Kabupaten Aceh Utara,2020,14.7,8122,8.63,68.8,FALSE,69.33,Resmi BPS
+1111,Kabupaten Aceh Utara,2021,14.71,8201,8.64,68.81,FALSE,69.46,Resmi BPS
+1111,Kabupaten Aceh Utara,2022,14.73,8620,8.73,69.01,FALSE,70.22,Resmi BPS
+1111,Kabupaten Aceh Utara,2023,14.74,8970,8.85,72.63,FALSE,72.5,Resmi BPS
+1111,Kabupaten Aceh Utara,2024,14.75,9374,9.11,72.75,FALSE,73.34823903,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2018,13.56,8093,8.13,64.65,FALSE,65.67,Resmi BPS
+1112,Kabupaten Aceh Barat Daya,2019,13.57,8491,8.35,64.91,FALSE,66.56,Resmi BPS
+1112,Kabupaten Aceh Barat Daya,2020,13.58,8316,8.66,65,FALSE,66.75,Resmi BPS
+1112,Kabupaten Aceh Barat Daya,2021,13.65,8428,8.67,65.06,FALSE,66.99,Resmi BPS
+1112,Kabupaten Aceh Barat Daya,2022,13.66,8651,8.68,65.3,FALSE,67.41,Resmi BPS
+1112,Kabupaten Aceh Barat Daya,2023,13.67,9043,8.77,70.47,FALSE,70.47,Resmi BPS
+1112,Kabupaten Aceh Barat Daya,2024,13.69,9559,8.78,70.63,FALSE,71.16481582,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2018,13.49,8529,7.69,65.12,FALSE,65.88,Resmi BPS
+1113,Kabupaten Gayo Lues,2019,13.73,8845,7.91,65.38,FALSE,66.87,Resmi BPS
+1113,Kabupaten Gayo Lues,2020,13.77,8791,8.2,65.47,FALSE,67.22,Resmi BPS
+1113,Kabupaten Gayo Lues,2021,13.78,8856,8.4,65.53,FALSE,67.56,Resmi BPS
+1113,Kabupaten Gayo Lues,2022,14.08,9094,8.41,65.77,FALSE,68.25,Resmi BPS
+1113,Kabupaten Gayo Lues,2023,14.34,9407,8.42,69.8,FALSE,70.82,Resmi BPS
+1113,Kabupaten Gayo Lues,2024,14.59,9967,8.44,69.92,FALSE,71.74569427,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2018,13.57,8032,8.7,69.28,FALSE,68.45,Resmi BPS
+1114,Kabupaten Aceh Tamiang,2019,13.58,8362,8.89,69.52,FALSE,69.23,Resmi BPS
+1114,Kabupaten Aceh Tamiang,2020,13.59,8327,8.9,69.58,FALSE,69.24,Resmi BPS
+1114,Kabupaten Aceh Tamiang,2021,13.76,8367,8.91,69.63,FALSE,69.48,Resmi BPS
+1114,Kabupaten Aceh Tamiang,2022,13.96,8759,9.04,69.87,FALSE,70.43,Resmi BPS
+1114,Kabupaten Aceh Tamiang,2023,14.23,9050,9.24,73.63,FALSE,73.02,Resmi BPS
+1114,Kabupaten Aceh Tamiang,2024,14.51,9529,9.3,73.79,FALSE,73.99610791,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2018,14.11,7936,8.26,68.89,FALSE,68.15,Resmi BPS
+1115,Kabupaten Nagan Raya,2019,14.12,8348,8.5,69.14,FALSE,69.11,Resmi BPS
+1115,Kabupaten Nagan Raya,2020,14.13,8216,8.68,69.22,FALSE,69.18,Resmi BPS
+1115,Kabupaten Nagan Raya,2021,14.14,8292,8.69,69.24,FALSE,69.31,Resmi BPS
+1115,Kabupaten Nagan Raya,2022,14.16,8581,8.95,69.45,FALSE,70.1,Resmi BPS
+1115,Kabupaten Nagan Raya,2023,14.17,9062,8.96,72.53,FALSE,72.15,Resmi BPS
+1115,Kabupaten Nagan Raya,2024,14.18,9523,9.25,72.67,FALSE,73.09807657,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2018,13.96,9262,8.37,66.88,FALSE,68.83,Resmi BPS
+1116,Kabupaten Aceh Jaya,2019,13.97,9682,8.66,67.11,FALSE,69.74,Resmi BPS
+1116,Kabupaten Aceh Jaya,2020,13.98,9615,8.7,67.16,FALSE,69.75,Resmi BPS
+1116,Kabupaten Aceh Jaya,2021,13.99,9666,8.71,67.19,FALSE,69.84,Resmi BPS
+1116,Kabupaten Aceh Jaya,2022,14.01,10041,8.72,67.4,FALSE,70.36,Resmi BPS
+1116,Kabupaten Aceh Jaya,2023,14.02,10461,8.74,70.76,FALSE,72.44,Resmi BPS
+1116,Kabupaten Aceh Jaya,2024,14.06,11007,9.02,70.89,FALSE,73.39863647,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2018,13.44,10626,9.56,68.99,FALSE,72.14,Resmi BPS
+1117,Kabupaten Bener Meriah,2019,13.45,11124,9.78,69.19,FALSE,72.97,Resmi BPS
+1117,Kabupaten Bener Meriah,2020,13.46,11098,9.79,69.22,FALSE,72.98,Resmi BPS
+1117,Kabupaten Bener Meriah,2021,13.47,11118,10,69.26,FALSE,73.27,Resmi BPS
+1117,Kabupaten Bener Meriah,2022,13.71,11421,10.01,69.48,FALSE,73.9,Resmi BPS
+1117,Kabupaten Bener Meriah,2023,13.72,11855,10.12,72.85,FALSE,76.06,Resmi BPS
+1117,Kabupaten Bener Meriah,2024,13.73,12360,10.13,73,FALSE,76.584018,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2018,14.53,9967,8.86,69.81,FALSE,72.12,Resmi BPS
+1118,Kabupaten Pidie Jaya,2019,14.54,10364,9.04,70.06,FALSE,72.87,Resmi BPS
+1118,Kabupaten Pidie Jaya,2020,14.82,10071,9.33,70.14,FALSE,73.2,Resmi BPS
+1118,Kabupaten Pidie Jaya,2021,14.97,10386,9.34,70.18,TRUE,73.6,Resmi BPS
+1118,Kabupaten Pidie Jaya,2022,14.98,10701,9.53,70.41,FALSE,74.34,Resmi BPS
+1118,Kabupaten Pidie Jaya,2023,14.99,11005,9.58,73.16,FALSE,76.04,Resmi BPS
+1118,Kabupaten Pidie Jaya,2024,15.01,11274,9.59,73.31,FALSE,76.39485427,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2018,17.26,16234,12.6,70.1,FALSE,84.37,Resmi BPS
+1171,Kota Banda Aceh,2019,17.39,16892,12.64,71.36,FALSE,85.07,Resmi BPS
+1171,Kota Banda Aceh,2020,17.79,16778,12.65,71.45,FALSE,85.41,Resmi BPS
+1171,Kota Banda Aceh,2021,17.8,16891,12.83,71.52,FALSE,85.71,Resmi BPS
+1171,Kota Banda Aceh,2022,17.81,17228,13.03,71.79,FALSE,86.28,Resmi BPS
+1171,Kota Banda Aceh,2023,17.93,17521,13.04,75.02,FALSE,88.32,Resmi BPS
+1171,Kota Banda Aceh,2024,17.94,18100,13.1,75.25,FALSE,88.85384722,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2018,13.66,10899,10.97,70.21,FALSE,74.82,Resmi BPS
+1172,Kota Sabang,2019,13.81,11444,11.13,70.45,FALSE,75.77,Resmi BPS
+1172,Kota Sabang,2020,13.95,11273,11.14,70.51,FALSE,75.78,Resmi BPS
+1172,Kota Sabang,2021,14.13,11378,11.18,70.56,FALSE,76.11,Resmi BPS
+1172,Kota Sabang,2022,14.4,11780,11.19,70.79,FALSE,76.85,Resmi BPS
+1172,Kota Sabang,2023,14.68,12137,11.2,73.34,FALSE,78.7,Resmi BPS
+1172,Kota Sabang,2024,14.97,12625,11.22,73.52,FALSE,79.4991237,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2018,15.19,11497,11.06,69.16,FALSE,76.34,Resmi BPS
+1173,Kota Langsa,2019,15.34,12099,11.1,69.37,FALSE,77.16,Resmi BPS
+1173,Kota Langsa,2020,15.35,12057,11.11,69.42,FALSE,77.17,Resmi BPS
+1173,Kota Langsa,2021,15.63,12067,11.12,69.43,FALSE,77.44,Resmi BPS
+1173,Kota Langsa,2022,15.64,12353,11.14,69.63,FALSE,77.82,Resmi BPS
+1173,Kota Langsa,2023,15.7,12678,11.27,73.98,FALSE,80.5,Resmi BPS
+1173,Kota Langsa,2024,15.71,13133,11.28,74.11,FALSE,80.95935021,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2018,15.18,10863,10.89,71.27,FALSE,76.62,Resmi BPS
+1174,Kota Lhokseumawe,2019,15.19,11421,10.9,71.52,FALSE,77.3,Resmi BPS
+1174,Kota Lhokseumawe,2020,15.2,11367,10.91,71.6,FALSE,77.31,Resmi BPS
+1174,Kota Lhokseumawe,2021,15.21,11534,11.11,71.64,TRUE,77.57,Resmi BPS
+1174,Kota Lhokseumawe,2022,15.27,11701,11.12,71.87,FALSE,78.04,Resmi BPS
+1174,Kota Lhokseumawe,2023,15.54,12125,11.27,74.76,FALSE,80.26,Resmi BPS
+1174,Kota Lhokseumawe,2024,15.55,12694,11.31,74.93,FALSE,80.89090017,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2018,14.2,7039,7.39,63.69,FALSE,63.48,Resmi BPS
+1175,Kota Subulussalam,2019,14.21,7463,7.58,63.94,FALSE,64.46,Resmi BPS
+1175,Kota Subulussalam,2020,14.61,7317,7.84,64.02,FALSE,64.93,Resmi BPS
+1175,Kota Subulussalam,2021,14.62,7385,8.03,64.07,FALSE,65.27,Resmi BPS
+1175,Kota Subulussalam,2022,14.81,7689,8.22,64.3,FALSE,66.2,Resmi BPS
+1175,Kota Subulussalam,2023,15.06,8065,8.32,69.68,FALSE,69.66,Resmi BPS
+1175,Kota Subulussalam,2024,15.31,8491,8.43,69.8,FALSE,70.63837904,Dihitung (formula tervalidasi)

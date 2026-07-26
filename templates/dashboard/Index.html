@@ -1,0 +1,916 @@
+{% extends "layouts/main_layout.html" %}
+
+{% block title %}Dashboard - Clustering IPM Aceh{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --kmeans-color:   #1565C0;
+        --kmedoids-color: #2E7D32;
+        --orange-color:   #FF9800;
+        --danger-color:   #F44336;
+    }
+
+    /* ── WIDGET CARDS ── */
+    .widget-card {
+        border-radius: 18px;
+        border: none;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+
+    .widget-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+    }
+
+    .widget-card::before {
+        content: '';
+        position: absolute;
+        top: 0; right: 0;
+        width: 110px; height: 110px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        transform: translate(35px, -35px);
+    }
+
+    .widget-card::after {
+        content: '';
+        position: absolute;
+        bottom: -20px; left: -20px;
+        width: 80px; height: 80px;
+        background: rgba(255,255,255,0.06);
+        border-radius: 50%;
+    }
+
+    .wc-blue     { background: linear-gradient(135deg, #1565C0, #0D47A1); }
+    .wc-kmeans   { background: linear-gradient(135deg, #1565C0, #1976D2); }
+    .wc-kmedoids { background: linear-gradient(135deg, #2E7D32, #43A047); }
+    .wc-orange   { background: linear-gradient(135deg, #E65100, #FF9800); }
+    .wc-dark     { background: linear-gradient(135deg, #263238, #37474F); }
+
+    .widget-icon {
+        width: 52px; height: 52px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 14px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.6rem;
+        flex-shrink: 0;
+    }
+
+    .widget-label {
+        font-size: 0.8rem;
+        opacity: 0.85;
+        margin-bottom: 4px;
+    }
+
+    .widget-value {
+        font-size: 1.9rem;
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 2px;
+    }
+
+    .widget-sub {
+        font-size: 0.75rem;
+        opacity: 0.7;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+        border-left: 4px solid var(--kmeans-color);
+        padding-left: 14px;
+        margin-bottom: 20px;
+    }
+
+    .section-header h5 {
+        font-weight: 700;
+        color: #0D1B2A;
+        margin-bottom: 2px;
+    }
+
+    .section-header p {
+        color: #6c757d;
+        font-size: 0.83rem;
+        margin: 0;
+    }
+
+    /* ── CARD ── */
+    .card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 4px 16px rgba(21,101,192,0.08);
+        transition: all 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 28px rgba(21,101,192,0.13);
+    }
+
+    /* ── CHART IFRAME ── */
+    .chart-iframe {
+        width: 100%;
+        border: none;
+        border-radius: 12px;
+        display: block;
+    }
+
+    .chart-placeholder {
+        background: #f8f9ff;
+        border: 2px dashed #BBDEFB;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #90a4c8;
+        font-size: 0.88rem;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .chart-placeholder i {
+        font-size: 3rem;
+        margin-bottom: 10px;
+        opacity: 0.5;
+    }
+
+    /* ── TABEL ── */
+    .table thead th {
+        background: linear-gradient(135deg, #1565C0, #0D47A1);
+        color: white;
+        border: none;
+        font-weight: 600;
+        font-size: 0.83rem;
+        text-align: center;
+        vertical-align: middle;
+        padding: 12px 10px;
+    }
+
+    .table tbody td {
+        text-align: center;
+        vertical-align: middle;
+        font-size: 0.88rem;
+        padding: 10px;
+    }
+
+    .table tbody tr:hover { background: rgba(21,101,192,0.04); }
+
+    /* ── BADGE METODE ── */
+    .method-badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .badge-kmeans {
+        background: rgba(21,101,192,0.12);
+        color: #1565C0;
+        border: 1px solid rgba(21,101,192,0.25);
+    }
+
+    .badge-kmedoids {
+        background: rgba(46,125,50,0.12);
+        color: #2E7D32;
+        border: 1px solid rgba(46,125,50,0.25);
+    }
+
+    /* ── SCORE BADGE (Silhouette & DBI) ── */
+    .score-good {
+        background: rgba(76,175,80,0.12);
+        color: #2E7D32;
+        border: 1px solid rgba(76,175,80,0.3);
+        border-radius: 10px;
+        padding: 3px 9px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    .score-fair {
+        background: rgba(255,152,0,0.12);
+        color: #E65100;
+        border: 1px solid rgba(255,152,0,0.3);
+        border-radius: 10px;
+        padding: 3px 9px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    .score-poor {
+        background: rgba(244,67,54,0.12);
+        color: #C62828;
+        border: 1px solid rgba(244,67,54,0.3);
+        border-radius: 10px;
+        padding: 3px 9px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    /* ── STATUS ITEM ── */
+    .status-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #f0f4ff;
+        font-size: 0.83rem;
+    }
+
+    .status-item:last-child { border-bottom: none; }
+
+    .status-dot {
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 6px;
+    }
+
+    .dot-ok  { background: #4CAF50; }
+    .dot-err { background: #F44336; }
+
+    /* ── HP ITEM ── */
+    .hp-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 7px 0;
+        border-bottom: 1px solid #f0f4ff;
+        font-size: 0.82rem;
+    }
+
+    .hp-item:last-child { border-bottom: none; }
+    .hp-item .label { color: #6c757d; }
+    .hp-item .value { font-weight: 700; color: #0D1B2A; }
+
+    /* ── INFO BOX ── */
+    .info-box {
+        background: rgba(21,101,192,0.05);
+        border: 1px solid rgba(21,101,192,0.15);
+        border-left: 4px solid #1565C0;
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 0.83rem;
+        color: #1565C0;
+    }
+
+    /* ── CLUSTER COUNT BAR ── */
+    .cluster-bar-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .cluster-bar-label {
+        width: 90px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+
+    .cluster-bar-track {
+        flex: 1;
+        background: #e9ecef;
+        border-radius: 8px;
+        height: 10px;
+        overflow: hidden;
+    }
+
+    .cluster-bar-fill {
+        height: 100%;
+        border-radius: 8px;
+        transition: width 0.8s ease;
+    }
+
+    .cluster-bar-count {
+        width: 28px;
+        text-align: right;
+        font-size: 0.8rem;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    /* ── ANIMASI ── */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(25px); }
+        to   { opacity: 1; transform: translateY(0);    }
+    }
+
+    .anim-1 { animation: fadeInUp 0.5s ease-out 0.1s both; }
+    .anim-2 { animation: fadeInUp 0.5s ease-out 0.2s both; }
+    .anim-3 { animation: fadeInUp 0.5s ease-out 0.3s both; }
+    .anim-4 { animation: fadeInUp 0.5s ease-out 0.4s both; }
+    .anim-5 { animation: fadeInUp 0.5s ease-out 0.5s both; }
+    .anim-6 { animation: fadeInUp 0.5s ease-out 0.6s both; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+        .widget-value { font-size: 1.5rem; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="p-24">
+
+    {% set warna_cluster = {'Rendah': '#1a9850', 'Sedang': '#fee08b', 'Tinggi': '#d73027', 'Sangat Tinggi': '#a50026'} %}
+
+    <!-- ══════════════════════════════════════
+         WELCOME HEADER
+    ══════════════════════════════════════ -->
+    <div class="card mb-24 anim-1">
+        <div class="card-body py-20 px-24">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-12">
+                <div>
+                    <h4 class="fw-bold mb-1">
+                        Selamat datang, {{ session.get('username', 'Admin') }}!
+                    </h4>
+                    <p class="text-muted mb-0" style="font-size:0.88rem">
+                        Dashboard Clustering Wilayah Berdasarkan IPM Provinsi Aceh —
+                        Perbandingan K-Means vs K-Medoids &nbsp;·&nbsp; Data {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2018–2024' }}
+                    </p>
+                </div>
+                <div class="d-flex gap-8 flex-wrap">
+                    <span class="method-badge badge-kmeans">
+                        <i class="ph ph-circles-four me-1"></i>K-Means
+                    </span>
+                    <span class="method-badge badge-kmedoids">
+                        <i class="ph ph-map-pin me-1"></i>K-Medoids
+                    </span>
+                    {% if data_status.is_complete %}
+                        <span class="score-good">
+                            <i class="ph ph-check-circle me-1"></i>Data Lengkap
+                        </span>
+                    {% else %}
+                        <span class="score-fair">
+                            <i class="ph ph-warning me-1"></i>
+                            {{ data_status.available }}/{{ data_status.total }} File
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         WIDGET CARDS — BARIS 1
+    ══════════════════════════════════════ -->
+    <div class="row gy-4 mb-24">
+
+        <div class="col-xxl-3 col-sm-6 anim-1">
+            <div class="card widget-card wc-blue p-20">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="widget-label mb-1">Total Data</p>
+                        <div class="widget-value">
+                            {{ dataset_info.total_rows if dataset_info and dataset_info.total_rows != '-' else '–' }}
+                        </div>
+                        <p class="widget-sub">Baris · {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2018–2024' }}</p>
+                    </div>
+                    <div class="widget-icon"><i class="ph ph-database"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-3 col-sm-6 anim-2">
+            <div class="card widget-card wc-kmeans p-20">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="widget-label mb-1">Jumlah Wilayah</p>
+                        <div class="widget-value">
+                            {{ dataset_info.jumlah_wilayah if dataset_info and dataset_info.jumlah_wilayah != '-' else '–' }}
+                        </div>
+                        <p class="widget-sub">Kabupaten/Kota Provinsi Aceh</p>
+                    </div>
+                    <div class="widget-icon"><i class="ph ph-map-trifold"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-3 col-sm-6 anim-3">
+            <div class="card widget-card wc-orange p-20">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="widget-label mb-1">K Optimal</p>
+                        <div class="widget-value">3</div>
+                        <p class="widget-sub">Rendah · Sedang · Tinggi</p>
+                    </div>
+                    <div class="widget-icon"><i class="ph ph-flow-arrow"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xxl-3 col-sm-6 anim-4">
+            <div class="card widget-card wc-kmedoids p-20">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="widget-label mb-1">Metode Terbaik</p>
+                        <div class="widget-value" style="font-size:1.5rem">
+                            {{ best_method if best_method and best_method != '-' else '–' }}
+                        </div>
+                        <p class="widget-sub">Berdasarkan Silhouette Coefficient</p>
+                    </div>
+                    <div class="widget-icon"><i class="ph ph-trophy"></i></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         WIDGET CARDS — BARIS 2: METRIK EVALUASI
+    ══════════════════════════════════════ -->
+    <div class="row gy-4 mb-24">
+
+        <!-- Metrik K-Means -->
+        <div class="col-lg-4 anim-1">
+            <div class="card p-20 h-100">
+                <div class="d-flex align-items-center gap-12 mb-12">
+                    <div style="width:40px;height:40px;background:rgba(21,101,192,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                        <i class="ph ph-circles-four" style="color:#1565C0;font-size:1.2rem"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-0" style="color:#1565C0">K-Means</h6>
+                        <p class="mb-0" style="font-size:0.75rem;color:#aaa">Evaluasi Clustering</p>
+                    </div>
+                </div>
+                {% if evaluasi and evaluasi['K-Means'] %}
+                    {% set m = evaluasi['K-Means'] %}
+                    <div class="hp-item">
+                        <span class="label">Silhouette Coefficient</span>
+                        <span class="value">
+                            <span class="{% if m['Silhouette Coefficient'] >= 0.5 %}score-good{% elif m['Silhouette Coefficient'] >= 0.25 %}score-fair{% else %}score-poor{% endif %}">
+                                {{ "%.4f"|format(m['Silhouette Coefficient']) }}
+                            </span>
+                        </span>
+                    </div>
+                    <div class="hp-item">
+                        <span class="label">Davies-Bouldin Index</span>
+                        <span class="value">
+                            <span class="{% if m['Davies-Bouldin Index'] <= 1.0 %}score-good{% elif m['Davies-Bouldin Index'] <= 2.0 %}score-fair{% else %}score-poor{% endif %}">
+                                {{ "%.4f"|format(m['Davies-Bouldin Index']) }}
+                            </span>
+                        </span>
+                    </div>
+                {% else %}
+                    <p class="text-muted" style="font-size:0.83rem">
+                        Data belum tersedia. Jalankan notebook terlebih dahulu.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Metrik K-Medoids -->
+        <div class="col-lg-4 anim-2">
+            <div class="card p-20 h-100">
+                <div class="d-flex align-items-center gap-12 mb-12">
+                    <div style="width:40px;height:40px;background:rgba(46,125,50,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                        <i class="ph ph-map-pin" style="color:#2E7D32;font-size:1.2rem"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-0" style="color:#2E7D32">K-Medoids</h6>
+                        <p class="mb-0" style="font-size:0.75rem;color:#aaa">Evaluasi Clustering</p>
+                    </div>
+                </div>
+                {% if evaluasi and evaluasi['K-Medoids'] %}
+                    {% set m = evaluasi['K-Medoids'] %}
+                    <div class="hp-item">
+                        <span class="label">Silhouette Coefficient</span>
+                        <span class="value">
+                            <span class="{% if m['Silhouette Coefficient'] >= 0.5 %}score-good{% elif m['Silhouette Coefficient'] >= 0.25 %}score-fair{% else %}score-poor{% endif %}">
+                                {{ "%.4f"|format(m['Silhouette Coefficient']) }}
+                            </span>
+                        </span>
+                    </div>
+                    <div class="hp-item">
+                        <span class="label">Davies-Bouldin Index</span>
+                        <span class="value">
+                            <span class="{% if m['Davies-Bouldin Index'] <= 1.0 %}score-good{% elif m['Davies-Bouldin Index'] <= 2.0 %}score-fair{% else %}score-poor{% endif %}">
+                                {{ "%.4f"|format(m['Davies-Bouldin Index']) }}
+                            </span>
+                        </span>
+                    </div>
+                {% else %}
+                    <p class="text-muted" style="font-size:0.83rem">
+                        Data belum tersedia. Jalankan notebook terlebih dahulu.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Pemilihan K Optimal -->
+        <div class="col-lg-4 anim-3">
+            <div class="card p-20 h-100">
+                <div class="d-flex align-items-center gap-12 mb-12">
+                    <div style="width:40px;height:40px;background:rgba(255,152,0,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+                        <i class="ph ph-sliders" style="color:#E65100;font-size:1.2rem"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-0">Pemilihan K Optimal</h6>
+                        <p class="mb-0" style="font-size:0.75rem;color:#aaa">Elbow & Silhouette, K=2..8</p>
+                    </div>
+                </div>
+                {% if elbow_data %}
+                    {% for row in elbow_data %}
+                        {% if row.k == 3 %}
+                        <div class="hp-item">
+                            <span class="label">Silhouette (K=3, K-Means)</span>
+                            <span class="value">{{ "%.4f"|format(row.silhouette_kmeans) }}</span>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                    <p class="text-muted mt-8 mb-0" style="font-size:0.78rem;line-height:1.5">
+                        K=2 punya silhouette tertinggi tapi kurang informatif untuk kebijakan;
+                        <strong>K=3</strong> dipilih agar selaras dengan kebutuhan kategori Rendah/Sedang/Tinggi.
+                    </p>
+                {% else %}
+                    <p class="text-muted" style="font-size:0.83rem">Data belum tersedia.</p>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         GRAFIK: DISTRIBUSI & KORELASI
+    ══════════════════════════════════════ -->
+    <div class="row gy-4 mb-24">
+        <div class="col-lg-6 anim-5">
+            <div class="card h-100">
+                <div class="card-body p-24">
+                    <div class="section-header">
+                        <h5><i class="ph ph-chart-bar me-2"></i>Distribusi IPM Komposit</h5>
+                        <p>Sebaran skor IPM seluruh kabupaten/kota, {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2018–2024' }}</p>
+                    </div>
+                    {% if data_status.files.dataset_info %}
+                        <iframe
+                            src="{{ url_for('serve_visualization', filename='distribusi_ipm.html') }}"
+                            class="chart-iframe"
+                            height="380"
+                            loading="lazy">
+                        </iframe>
+                    {% else %}
+                        <div class="chart-placeholder" style="height:340px">
+                            <i class="ph ph-chart-bar"></i>
+                            <strong>Grafik belum tersedia</strong>
+                            <p class="mt-2 mb-0">Jalankan notebook <code>train.ipynb</code> terlebih dahulu</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 anim-6">
+            <div class="card h-100">
+                <div class="card-body p-24">
+                    <div class="section-header">
+                        <h5><i class="ph ph-grid-four me-2"></i>Korelasi Antar Indikator</h5>
+                        <p>Hubungan UHH, HLS, RLS, Pengeluaran per Kapita, dan IPM Komposit</p>
+                    </div>
+                    {% if data_status.files.dataset_info %}
+                        <iframe
+                            src="{{ url_for('serve_visualization', filename='korelasi_indikator.html') }}"
+                            class="chart-iframe"
+                            height="380"
+                            loading="lazy">
+                        </iframe>
+                    {% else %}
+                        <div class="chart-placeholder" style="height:340px">
+                            <i class="ph ph-grid-four"></i>
+                            <strong>Grafik belum tersedia</strong>
+                            <p class="mt-2 mb-0">Jalankan notebook <code>train.ipynb</code> terlebih dahulu</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         GRAFIK: ELBOW & SILHOUETTE
+    ══════════════════════════════════════ -->
+    <div class="row gy-4 mb-24">
+        <div class="col-lg-12 anim-5">
+            <div class="card">
+                <div class="card-body p-24">
+                    <div class="section-header">
+                        <h5><i class="ph ph-flow-arrow me-2"></i>Elbow & Silhouette Score (K=2..8)</h5>
+                        <p>Dasar pemilihan jumlah cluster optimal untuk K-Means dan K-Medoids</p>
+                    </div>
+                    {% if data_status.files.elbow_silhouette %}
+                        <iframe
+                            src="{{ url_for('serve_visualization', filename='elbow_silhouette.html') }}"
+                            class="chart-iframe"
+                            height="420"
+                            loading="lazy">
+                        </iframe>
+                    {% else %}
+                        <div class="chart-placeholder" style="height:380px">
+                            <i class="ph ph-flow-arrow"></i>
+                            <strong>Grafik belum tersedia</strong>
+                            <p class="mt-2 mb-0">Jalankan notebook <code>train.ipynb</code> terlebih dahulu</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         GRAFIK: SCATTER PCA — SEJAJAR
+    ══════════════════════════════════════ -->
+    <div class="row gy-4 mb-24">
+
+        <div class="col-lg-6 anim-5">
+            <div class="card h-100">
+                <div class="card-body p-24">
+                    <div class="section-header" style="border-color:#1565C0">
+                        <h5><i class="ph ph-circles-four me-2" style="color:#1565C0"></i>Hasil Cluster K-Means (PCA 2D)</h5>
+                        <p>Visualisasi 2 dimensi hasil reduksi PCA</p>
+                    </div>
+                    {% if data_status.files.hasil_clustering %}
+                        <iframe
+                            src="{{ url_for('serve_visualization', filename='scatter_kmeans.html') }}"
+                            class="chart-iframe"
+                            height="360"
+                            loading="lazy">
+                        </iframe>
+                    {% else %}
+                        <div class="chart-placeholder" style="height:320px">
+                            <i class="ph ph-circles-four"></i>
+                            <strong>Belum tersedia</strong>
+                            <p class="mt-2 mb-0">Jalankan notebook terlebih dahulu</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 anim-6">
+            <div class="card h-100">
+                <div class="card-body p-24">
+                    <div class="section-header" style="border-color:#2E7D32">
+                        <h5><i class="ph ph-map-pin me-2" style="color:#2E7D32"></i>Hasil Cluster K-Medoids (PCA 2D)</h5>
+                        <p>Visualisasi 2 dimensi hasil reduksi PCA</p>
+                    </div>
+                    {% if data_status.files.hasil_clustering %}
+                        <iframe
+                            src="{{ url_for('serve_visualization', filename='scatter_kmedoids.html') }}"
+                            class="chart-iframe"
+                            height="360"
+                            loading="lazy">
+                        </iframe>
+                    {% else %}
+                        <div class="chart-placeholder" style="height:320px">
+                            <i class="ph ph-map-pin"></i>
+                            <strong>Belum tersedia</strong>
+                            <p class="mt-2 mb-0">Jalankan notebook terlebih dahulu</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         TABEL PERBANDINGAN + STATUS FILE
+    ══════════════════════════════════════ -->
+    <div class="row gy-4 mb-24">
+
+        <!-- Tabel perbandingan -->
+        <div class="col-lg-8 anim-5">
+            <div class="card h-100">
+                <div class="card-body p-24">
+                    <div class="section-header">
+                        <h5><i class="ph ph-table me-2"></i>Tabel Evaluasi Metode</h5>
+                        <p>K-Means vs K-Medoids — Silhouette Coefficient & Davies-Bouldin Index</p>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Metode</th>
+                                    <th>Silhouette Coefficient</th>
+                                    <th>Davies-Bouldin Index</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if evaluasi and evaluasi['K-Means'] and evaluasi['K-Medoids'] %}
+                                    {% for metode in ['K-Means', 'K-Medoids'] %}
+                                        {% set m = evaluasi[metode] %}
+                                        <tr {% if metode == best_method %}style="background:rgba(21,101,192,0.06)"{% endif %}>
+                                            <td><strong>{{ metode }}</strong></td>
+                                            <td>
+                                                <span class="{% if m['Silhouette Coefficient'] >= 0.5 %}score-good{% elif m['Silhouette Coefficient'] >= 0.25 %}score-fair{% else %}score-poor{% endif %}">
+                                                    {{ "%.4f"|format(m['Silhouette Coefficient']) }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="{% if m['Davies-Bouldin Index'] <= 1.0 %}score-good{% elif m['Davies-Bouldin Index'] <= 2.0 %}score-fair{% else %}score-poor{% endif %}">
+                                                    {{ "%.4f"|format(m['Davies-Bouldin Index']) }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted py-4">
+                                            <i class="ph ph-warning me-2"></i>
+                                            Data belum tersedia. Jalankan notebook terlebih dahulu.
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {% if best_method and best_method != '-' %}
+                        <div class="info-box mt-16">
+                            <i class="ph ph-trophy me-2"></i>
+                            <strong>Kesimpulan:</strong> Metode
+                            <strong>{{ best_method }}</strong>
+                            menghasilkan struktur cluster lebih baik berdasarkan Silhouette Coefficient tertinggi.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Status file notebook -->
+        <div class="col-lg-4 anim-6">
+            <div class="card h-100">
+                <div class="card-body p-24">
+                    <div class="section-header">
+                        <h5><i class="ph ph-folder me-2"></i>Status File Notebook</h5>
+                        <p>{{ data_status.available }}/{{ data_status.total }} file tersedia</p>
+                    </div>
+
+                    <!-- Progress bar -->
+                    <div style="background:#e9ecef;border-radius:8px;height:8px;margin-bottom:16px;overflow:hidden">
+                        <div style="
+                            width:{{ data_status.percentage }}%;
+                            height:100%;
+                            background:{% if data_status.is_complete %}#4CAF50{% elif data_status.percentage >= 50 %}#FF9800{% else %}#F44336{% endif %};
+                            border-radius:8px;
+                            transition:width 0.8s ease;
+                        "></div>
+                    </div>
+
+                    {% set file_labels = {
+                        'dataset_info'     : 'Dataset Info',
+                        'hasil_clustering' : 'Hasil Clustering',
+                        'evaluasi_metode'  : 'Evaluasi Metode',
+                        'elbow_silhouette' : 'Elbow & Silhouette',
+                        'kmeans_model'     : 'Model K-Means (.pkl)',
+                        'kmedoids_medoids' : 'Medoid K-Medoids (.pkl)',
+                        'label_maps'       : 'Label Maps (.pkl)',
+                        'scaler'           : 'Scaler (.pkl)'
+                    } %}
+
+                    {% for key, label in file_labels.items() %}
+                        <div class="status-item">
+                            <span>
+                                <span class="status-dot {{ 'dot-ok' if data_status.files.get(key) else 'dot-err' }}"></span>
+                                {{ label }}
+                            </span>
+                            <small style="color:{{ '#4CAF50' if data_status.files.get(key) else '#F44336' }};font-weight:600">
+                                {{ '✓ Ada' if data_status.files.get(key) else '✗ Kosong' }}
+                            </small>
+                        </div>
+                    {% endfor %}
+
+                    {% if not data_status.is_complete %}
+                        <div class="info-box mt-16"
+                             style="border-color:#FF9800;color:#E65100;background:rgba(255,152,0,0.05)">
+                            <i class="ph ph-warning me-2"></i>
+                            Jalankan semua cell di <code>train.ipynb</code> untuk melengkapi data.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         PETA SIG — TAHUN TERBARU
+    ══════════════════════════════════════ -->
+    <div class="row gy-4 mb-24">
+        <div class="col-lg-12 anim-5">
+            <div class="card">
+                <div class="card-body p-24">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-12 mb-4">
+                        <div class="section-header mb-0">
+                            <h5><i class="ph ph-map-trifold me-2"></i>Peta Tematik Cluster</h5>
+                            <p>Pilih metode & tahun untuk melihat peta SIG kabupaten/kota Provinsi Aceh</p>
+                        </div>
+                        {% if tahun_list %}
+                        <div class="d-flex gap-8 flex-wrap">
+                            <select id="petaMetodeSelect" class="form-select" style="width:auto" onchange="gantiPeta()">
+                                <option value="kmeans" selected>K-Means</option>
+                                <option value="kmedoids">K-Medoids</option>
+                            </select>
+                            <select id="petaTahunSelect" class="form-select" style="width:auto" onchange="gantiPeta()">
+                                {% for thn in tahun_list|reverse %}
+                                    <option value="{{ thn }}" {% if loop.first %}selected{% endif %}>{{ thn }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    {% if tahun_list %}
+                        <iframe
+                            id="petaIframe"
+                            src="{{ url_for('serve_visualization', filename='peta_cluster_kmeans_' ~ (tahun_list|last) ~ '.html') }}"
+                            class="chart-iframe"
+                            height="480"
+                            loading="lazy">
+                        </iframe>
+                    {% else %}
+                        <div class="chart-placeholder" style="height:420px">
+                            <i class="ph ph-map-trifold"></i>
+                            <strong>Peta belum tersedia</strong>
+                            <p class="mt-2 mb-0">Jalankan notebook <code>train.ipynb</code> terlebih dahulu</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         RINGKASAN CLUSTER TAHUN TERAKHIR
+    ══════════════════════════════════════ -->
+    {% if cluster_summary %}
+    <div class="row gy-4 mb-24">
+        <div class="col-lg-6 anim-5">
+            <div class="card h-100">
+                <div class="card-body p-24">
+                    <div class="section-header" style="border-color:#1565C0">
+                        <h5><i class="ph ph-circles-four me-2" style="color:#1565C0"></i>Ringkasan Cluster K-Means {{ cluster_summary.tahun }}</h5>
+                        <p>Jumlah kabupaten/kota per kategori IPM</p>
+                    </div>
+                    {% set total_k = cluster_summary.kmeans.values()|sum %}
+                    {% for label in ['Rendah', 'Sedang', 'Tinggi', 'Sangat Tinggi'] %}
+                        {% if cluster_summary.kmeans.get(label) %}
+                        <div class="cluster-bar-row">
+                            <span class="cluster-bar-label">{{ label }}</span>
+                            <div class="cluster-bar-track">
+                                <div class="cluster-bar-fill" style="width:{{ (cluster_summary.kmeans[label] / total_k * 100) if total_k else 0 }}%;background:{{ warna_cluster.get(label, '#ccc') }}"></div>
+                            </div>
+                            <span class="cluster-bar-count">{{ cluster_summary.kmeans[label] }}</span>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 anim-6">
+            <div class="card h-100">
+                <div class="card-body p-24">
+                    <div class="section-header" style="border-color:#2E7D32">
+                        <h5><i class="ph ph-map-pin me-2" style="color:#2E7D32"></i>Ringkasan Cluster K-Medoids {{ cluster_summary.tahun }}</h5>
+                        <p>Jumlah kabupaten/kota per kategori IPM</p>
+                    </div>
+                    {% set total_kd = cluster_summary.kmedoids.values()|sum %}
+                    {% for label in ['Rendah', 'Sedang', 'Tinggi', 'Sangat Tinggi'] %}
+                        {% if cluster_summary.kmedoids.get(label) %}
+                        <div class="cluster-bar-row">
+                            <span class="cluster-bar-label">{{ label }}</span>
+                            <div class="cluster-bar-track">
+                                <div class="cluster-bar-fill" style="width:{{ (cluster_summary.kmedoids[label] / total_kd * 100) if total_kd else 0 }}%;background:{{ warna_cluster.get(label, '#ccc') }}"></div>
+                            </div>
+                            <span class="cluster-bar-count">{{ cluster_summary.kmedoids[label] }}</span>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div><!-- end p-24 -->
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const PETA_BASE_URL = "{{ url_for('serve_visualization', filename='x') }}".replace('x', '');
+    function gantiPeta() {
+        const metode = document.getElementById('petaMetodeSelect').value;
+        const tahun = document.getElementById('petaTahunSelect').value;
+        document.getElementById('petaIframe').src = PETA_BASE_URL + 'peta_cluster_' + metode + '_' + tahun + '.html';
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,30 @@
+{
+  "total_rows": 161,
+  "columns": [
+    "bps_kode_kabupaten_kota",
+    "bps_nama_kabupaten_kota",
+    "tahun",
+    "hls",
+    "pengeluaran_ribu_rp",
+    "rls",
+    "uhh",
+    "pengeluaran_dikoreksi",
+    "ipm_komposit",
+    "sumber_ipm"
+  ],
+  "missing_values": {
+    "bps_kode_kabupaten_kota": 0,
+    "bps_nama_kabupaten_kota": 0,
+    "tahun": 0,
+    "hls": 0,
+    "pengeluaran_ribu_rp": 0,
+    "rls": 0,
+    "uhh": 0,
+    "pengeluaran_dikoreksi": 0,
+    "ipm_komposit": 0,
+    "sumber_ipm": 0
+  },
+  "periode": "2018-2024",
+  "jumlah_wilayah": 23,
+  "baris_dikoreksi": 7
+}

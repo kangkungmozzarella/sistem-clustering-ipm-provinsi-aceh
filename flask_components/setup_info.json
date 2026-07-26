@@ -1,0 +1,18 @@
+{
+  "libraries": [
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "plotly",
+    "folium"
+  ],
+  "folders_created": [
+    "flask_components",
+    "models",
+    "data",
+    "visualizations",
+    "results"
+  ],
+  "timestamp": "2026-06-20T21:40:35.816625",
+  "research_title": "CLUSTERING WILAYAH BERDASARKAN INDEKS PEMBANGUNAN MANUSIA (IPM) DI PROVINSI ACEH MENGGUNAKAN METODE K-MEANS DAN K-MEDOIDS BERBASIS SISTEM INFORMASI GEOGRAFIS (SIG)"
+}

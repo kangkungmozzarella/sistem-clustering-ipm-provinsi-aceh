@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clustering IPM Provinsi Aceh - K-Means & K-Medoids</title>
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='images/logo/favicon.png') }}">
+    <style>
+        :root {
+            --primary-color:     #1565C0;
+            --secondary-color:   #1976D2;
+            --accent-color:      #FF9800;
+            --accent-green:      #4CAF50;
+            --dark:              #0D47A1;
+            --light-bg:          #E3F2FD;
+            --gradient-primary:  linear-gradient(135deg, #1565C0, #0D47A1);
+            --gradient-accent:   linear-gradient(135deg, #1976D2, #FF9800);
+            --gradient-hero:     linear-gradient(135deg, #1565C0, #1976D2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0; width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary-color) !important;
+        }
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            margin: 0 8px;
+            transition: color 0.3s ease;
+        }
+        .navbar-nav .nav-link:hover { color: var(--primary-color) !important; }
+        .btn-admin {
+            background: var(--gradient-primary);
+            border: none; color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(21,101,192,0.35);
+            color: white;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            background: var(--gradient-hero);
+            padding: 130px 0 90px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="white" stroke-width="0.5" opacity="0.08"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(-20px); }
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero h1 {
+            font-size: 2.7rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.2rem;
+            animation: slideInUp 1s ease-out;
+        }
+        .hero .lead {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 4px 4px 12px 0;
+            backdrop-filter: blur(5px);
+        }
+
+        /* stat cards */
+        .hero-stats { animation: slideInUp 1s ease-out 0.4s both; }
+        .stat-card {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 1.4rem 1rem;
+            text-align: center;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-number { font-size: 2.2rem; font-weight: 700; display: block; }
+        .stat-label  { font-size: 0.82rem; opacity: 0.82; }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to   { opacity: 1; transform: translateY(0);    }
+        }
+
+        /* hero visual: peta/cluster mockup */
+        .hero-chart {
+            position: relative;
+            z-index: 2;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+        .chart-label {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+        .cluster-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+            height: 120px;
+        }
+        .cluster-cell {
+            border-radius: 4px;
+            opacity: 0.9;
+            animation: growBar 1.2s ease-out both;
+        }
+        @keyframes growBar {
+            from { transform: scale(0.4); opacity: 0; }
+            to   { transform: scale(1);   opacity: 0.9; }
+        }
+        .chart-line-row {
+            margin-top: 1rem;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .line-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .legend-text { color: rgba(255,255,255,0.8); font-size: 0.78rem; }
+
+        /* ── FITUR / INFO SECTION ── */
+        .info-section { padding: 80px 0; background: white; }
+        .section-title { font-size: 2rem; font-weight: 700; color: var(--dark); }
+        .section-sub   { color: #666; font-size: 1rem; }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #e8ecf0;
+            border-radius: 18px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 40px rgba(21,101,192,0.12);
+            border-color: var(--primary-color);
+        }
+        .feature-icon {
+            width: 72px; height: 72px;
+            background: var(--gradient-primary);
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 1.8rem; color: white;
+        }
+        .feature-card h5 { font-weight: 700; margin-bottom: 0.7rem; color: var(--dark); }
+        .feature-card p  { color: #666; font-size: 0.92rem; }
+
+        /* ── PERBANDINGAN METODE ── */
+        .method-section { padding: 80px 0; background: var(--light-bg); }
+        .method-card {
+            border-radius: 18px;
+            padding: 2rem;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+        .method-card:hover { transform: translateY(-5px); }
+        .method-kmeans {
+            background: linear-gradient(135deg, #1565C0, #1976D2);
+            color: white;
+        }
+        .method-kmedoids {
+            background: linear-gradient(135deg, #2E7D32, #43A047);
+            color: white;
+        }
+        .method-card h4  { font-weight: 700; margin-bottom: 1rem; }
+        .method-card ul  { padding-left: 0; list-style: none; }
+        .method-card li  { padding: 6px 0; font-size: 0.92rem; opacity: 0.92; }
+        .method-card li i { margin-right: 8px; }
+        .method-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* metric row inside method card */
+        .metric-row {
+            background: rgba(255,255,255,0.12);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+        .metric-row span:last-child { font-weight: 700; font-size: 1rem; }
+
+        /* vs divider */
+        .vs-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .vs-circle {
+            width: 56px; height: 56px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.1rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255,152,0,0.4);
+        }
+
+        /* ── METODOLOGI ── */
+        .method-flow { padding: 80px 0; background: white; }
+        .flow-step {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            position: relative;
+        }
+        .flow-number {
+            width: 56px; height: 56px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.3rem; font-weight: 700;
+        }
+        .flow-step h6 { font-weight: 700; color: var(--dark); margin-bottom: 0.4rem; }
+        .flow-step p  { color: #666; font-size: 0.82rem; }
+        .flow-arrow {
+            position: absolute;
+            right: -10px; top: 42px;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            display: none;
+        }
+        @media (min-width: 992px) { .flow-arrow { display: block; } }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: #0D47A1;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        .footer-content {
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+        }
+        .footer h5, .footer h4 { font-weight: 700; margin-bottom: 1rem; }
+        .footer p, .footer li  { color: rgba(255,255,255,0.75); font-size: 0.9rem; }
+        .footer ul { list-style: none; padding: 0; }
+        .footer ul li { padding: 4px 0; }
+        .footer-bottom { text-align: center; color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+
+        .footer-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.85);
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin: 3px 2px;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .hero h1   { font-size: 2rem; }
+            .hero .lead{ font-size: 1rem; }
+            .stat-number { font-size: 1.8rem; }
+        }
+
+        /* scroll animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="ph ph-map-trifold me-2"></i>Clustering IPM Aceh
+        </a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Beranda</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#metode">Metode</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#metodologi">Metodologi</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#tentang">Tentang</a>
+                </li>
+            </ul>
+            <div class="d-flex">
+                <a href="{{ url_for('login') }}" class="btn btn-admin">
+                    <i class="ph ph-sign-in me-2"></i>Login Admin
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section id="home" class="hero">
+    <div class="container">
+        <div class="row align-items-center g-4">
+
+            <!-- kiri -->
+            <div class="col-lg-7 hero-content">
+                <div class="mb-3">
+                    <span class="hero-badge"><i class="ph ph-graduation-cap me-1"></i>Skripsi Teknik Informatika</span>
+                    <span class="hero-badge"><i class="ph ph-university me-1"></i>Universitas Malikussaleh</span>
+                </div>
+                <h1>Clustering Wilayah Berdasarkan Indeks Pembangunan Manusia Provinsi Aceh</h1>
+                <p class="lead">
+                    Pengelompokan 23 kabupaten/kota Provinsi Aceh ke dalam kategori
+                    <strong>Rendah</strong>, <strong>Sedang</strong>, dan <strong>Tinggi</strong> berdasarkan
+                    IPM periode 2018–2024, menggunakan metode <strong>K-Means</strong> dan
+                    <strong>K-Medoids</strong>, dievaluasi dengan Silhouette Coefficient dan Davies-Bouldin
+                    Index, serta divisualisasikan dalam peta tematik Sistem Informasi Geografis (SIG).
+                </p>
+
+                <!-- stat cards -->
+                <div class="row hero-stats g-3">
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card">
+                            <span class="stat-number">2</span>
+                            <span class="stat-label">Metode Clustering</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card">
+                            <span class="stat-number">23</span>
+                            <span class="stat-label">Kabupaten/Kota</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card">
+                            <span class="stat-number">7</span>
+                            <span class="stat-label">Tahun Data</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">Kategori Cluster</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- kanan: mockup peta cluster -->
+            <div class="col-lg-5">
+                <div class="hero-chart">
+                    <p class="chart-label"><i class="ph ph-map-trifold me-1"></i>Ilustrasi Peta Tematik Cluster IPM</p>
+                    <div class="cluster-grid">
+                        <!-- sel-sel dekoratif merepresentasikan kab/kota -->
+                        <div class="cluster-cell" style="background:#d73027; animation-delay:0.05s"></div>
+                        <div class="cluster-cell" style="background:#fee08b; animation-delay:0.10s"></div>
+                        <div class="cluster-cell" style="background:#1a9850; animation-delay:0.15s"></div>
+                        <div class="cluster-cell" style="background:#fee08b; animation-delay:0.20s"></div>
+                        <div class="cluster-cell" style="background:#d73027; animation-delay:0.25s"></div>
+                        <div class="cluster-cell" style="background:#1a9850; animation-delay:0.30s"></div>
+                        <div class="cluster-cell" style="background:#fee08b; animation-delay:0.35s"></div>
+                        <div class="cluster-cell" style="background:#1a9850; animation-delay:0.40s"></div>
+                        <div class="cluster-cell" style="background:#d73027; animation-delay:0.45s"></div>
+                        <div class="cluster-cell" style="background:#fee08b; animation-delay:0.50s"></div>
+                        <div class="cluster-cell" style="background:#1a9850; animation-delay:0.55s"></div>
+                        <div class="cluster-cell" style="background:#fee08b; animation-delay:0.60s"></div>
+                    </div>
+                    <div class="chart-line-row mt-2">
+                        <span class="line-dot" style="background:#1a9850"></span>
+                        <span class="legend-text me-3">Rendah</span>
+                        <span class="line-dot" style="background:#fee08b"></span>
+                        <span class="legend-text me-3">Sedang</span>
+                        <span class="line-dot" style="background:#d73027"></span>
+                        <span class="legend-text">Tinggi</span>
+                    </div>
+                    <div class="mt-3 pt-2" style="border-top:1px solid rgba(255,255,255,0.15)">
+                        <small class="legend-text">
+                            <i class="ph ph-info me-1"></i>
+                            Data IPM BPS Provinsi Aceh · 23 Kab/Kota · 2018–2024
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FITUR UNGGULAN
+══════════════════════════════════════ -->
+<section class="info-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Fitur Sistem Clustering</h2>
+            <p class="section-sub">Analisis mendalam pengelompokan wilayah Aceh dengan dua pendekatan unsupervised learning</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 fade-up">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ph ph-circles-four"></i>
+                    </div>
+                    <h5>K-Means Clustering</h5>
+                    <p>Pengelompokan berbasis centroid (rata-rata) dengan iterasi Lloyd's algorithm untuk mengelompokkan wilayah secara efisien.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 fade-up">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ph ph-map-pin"></i>
+                    </div>
+                    <h5>K-Medoids Clustering</h5>
+                    <p>Pengelompokan berbasis objek nyata (medoid) yang lebih tahan terhadap outlier dibanding K-Means.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 fade-up">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ph ph-chart-bar"></i>
+                    </div>
+                    <h5>Evaluasi Komparatif</h5>
+                    <p>Perbandingan performa kedua metode menggunakan Silhouette Coefficient dan Davies-Bouldin Index.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 fade-up">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ph ph-map-trifold"></i>
+                    </div>
+                    <h5>Peta Tematik SIG</h5>
+                    <p>Visualisasi hasil cluster di atas peta kabupaten/kota Provinsi Aceh untuk setiap tahun 2018–2024.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PERBANDINGAN METODE
+══════════════════════════════════════ -->
+<section id="metode" class="method-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Perbandingan Metode</h2>
+            <p class="section-sub">Dua pendekatan partitional clustering untuk mengelompokkan wilayah berdasarkan IPM</p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+
+            <!-- K-Means -->
+            <div class="col-lg-5 fade-up">
+                <div class="method-card method-kmeans">
+                    <span class="method-badge"><i class="ph ph-cpu me-1"></i>Centroid-Based</span>
+                    <h4><i class="ph ph-circles-four me-2"></i>K-Means</h4>
+                    <ul>
+                        <li><i class="ph ph-check-circle"></i>Representasi cluster berupa centroid (titik rata-rata)</li>
+                        <li><i class="ph ph-check-circle"></i>Iterasi Lloyd's algorithm hingga konvergen</li>
+                        <li><i class="ph ph-check-circle"></i>Jarak Euclidean ke centroid terdekat</li>
+                        <li><i class="ph ph-check-circle"></i>Kompleksitas relatif rendah, cepat untuk dataset besar</li>
+                        <li><i class="ph ph-check-circle"></i>Sensitif terhadap outlier</li>
+                        <li><i class="ph ph-check-circle"></i>Inisialisasi acak dengan multiple n_init</li>
+                        <li><i class="ph ph-check-circle"></i>Implementasi: scikit-learn</li>
+                    </ul>
+                    <div class="metric-row">
+                        <span>K Optimal</span>
+                        <span>3 cluster</span>
+                    </div>
+                    <div class="metric-row">
+                        <span>Fitur input</span>
+                        <span>4 indikator</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VS -->
+            <div class="col-lg-2 vs-divider fade-up">
+                <div class="vs-circle">VS</div>
+            </div>
+
+            <!-- K-Medoids -->
+            <div class="col-lg-5 fade-up">
+                <div class="method-card method-kmedoids">
+                    <span class="method-badge"><i class="ph ph-map-pin me-1"></i>Medoid-Based (PAM)</span>
+                    <h4><i class="ph ph-map-pin me-2"></i>K-Medoids</h4>
+                    <ul>
+                        <li><i class="ph ph-check-circle"></i>Representasi cluster berupa medoid (objek data nyata)</li>
+                        <li><i class="ph ph-check-circle"></i>Algoritma Partitioning Around Medoids (PAM)</li>
+                        <li><i class="ph ph-check-circle"></i>Lebih robust terhadap outlier dibanding K-Means</li>
+                        <li><i class="ph ph-check-circle"></i>Mencoba penggantian medoid untuk minimalkan total cost</li>
+                        <li><i class="ph ph-check-circle"></i>Kompleksitas lebih tinggi per iterasi</li>
+                        <li><i class="ph ph-check-circle"></i>Implementasi custom (kmedoids_pam)</li>
+                        <li><i class="ph ph-check-circle"></i>Cocok untuk data dengan anomali/koreksi nilai</li>
+                    </ul>
+                    <div class="metric-row">
+                        <span>K Optimal</span>
+                        <span>3 cluster</span>
+                    </div>
+                    <div class="metric-row">
+                        <span>Fitur input</span>
+                        <span>4 indikator</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Evaluasi metrics info -->
+        <div class="row mt-4 g-3 justify-content-center">
+            <div class="col-md-6 fade-up">
+                <div class="p-3 text-center" style="background:white; border-radius:14px; border:1px solid #e0e0e0;">
+                    <div style="font-size:1.8rem; color:var(--primary-color)">
+                        <i class="ph ph-arrows-in-line-vertical"></i>
+                    </div>
+                    <h6 class="fw-bold mt-2">Silhouette Coefficient</h6>
+                    <p class="text-muted mb-0" style="font-size:0.85rem">Mengukur seberapa baik suatu objek cocok dengan clusternya sendiri dibanding cluster lain (rentang -1 s.d 1, semakin tinggi semakin baik)</p>
+                </div>
+            </div>
+            <div class="col-md-6 fade-up">
+                <div class="p-3 text-center" style="background:white; border-radius:14px; border:1px solid #e0e0e0;">
+                    <div style="font-size:1.8rem; color:var(--accent-green)">
+                        <i class="ph ph-chart-pie-slice"></i>
+                    </div>
+                    <h6 class="fw-bold mt-2">Davies-Bouldin Index</h6>
+                    <p class="text-muted mb-0" style="font-size:0.85rem">Mengukur rasio jarak dalam-cluster terhadap jarak antar-cluster (semakin rendah semakin baik)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ALUR METODOLOGI
+══════════════════════════════════════ -->
+<section id="metodologi" class="method-flow">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Alur Penelitian</h2>
+            <p class="section-sub">6 tahap utama dalam pengembangan sistem clustering IPM Provinsi Aceh</p>
+        </div>
+        <div class="row justify-content-center">
+
+            <div class="col-lg-2 col-md-4 col-6 mb-4 position-relative fade-up">
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <h6>Pengumpulan Data</h6>
+                    <p>Data IPM 23 kabupaten/kota dari BPS Provinsi Aceh periode 2018–2024</p>
+                </div>
+                <div class="flow-arrow"><i class="ph ph-arrow-right"></i></div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6 mb-4 position-relative fade-up">
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <h6>Standarisasi Fitur</h6>
+                    <p>StandardScaler pada 4 indikator: UHH, HLS, RLS, Pengeluaran per Kapita</p>
+                </div>
+                <div class="flow-arrow"><i class="ph ph-arrow-right"></i></div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6 mb-4 position-relative fade-up">
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <h6>Penentuan K Optimal</h6>
+                    <p>Elbow method & Silhouette Score untuk K=2 hingga 8</p>
+                </div>
+                <div class="flow-arrow"><i class="ph ph-arrow-right"></i></div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6 mb-4 position-relative fade-up">
+                <div class="flow-step">
+                    <div class="flow-number">4</div>
+                    <h6>Training Clustering</h6>
+                    <p>K-Means (scikit-learn) & K-Medoids (PAM custom)</p>
+                </div>
+                <div class="flow-arrow"><i class="ph ph-arrow-right"></i></div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6 mb-4 position-relative fade-up">
+                <div class="flow-step">
+                    <div class="flow-number">5</div>
+                    <h6>Evaluasi Model</h6>
+                    <p>Silhouette Coefficient & Davies-Bouldin Index kedua metode</p>
+                </div>
+                <div class="flow-arrow"><i class="ph ph-arrow-right"></i></div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6 mb-4 fade-up">
+                <div class="flow-step">
+                    <div class="flow-number">6</div>
+                    <h6>Visualisasi SIG</h6>
+                    <p>Peta tematik per tahun & dashboard Flask interaktif</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TENTANG
+══════════════════════════════════════ -->
+<section id="tentang" style="padding:80px 0; background:var(--light-bg)">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 fade-up">
+                <h2 class="section-title mb-3">Tentang Penelitian</h2>
+                <p style="color:#555; line-height:1.8">
+                    Penelitian ini mengelompokkan 23 kabupaten/kota di <strong>Provinsi Aceh</strong> berdasarkan
+                    <strong>Indeks Pembangunan Manusia (IPM)</strong> menggunakan metode <strong>K-Means</strong> dan
+                    <strong>K-Medoids</strong>, dengan data historis periode 2018–2024 dari BPS Provinsi Aceh.
+                </p>
+                <p style="color:#555; line-height:1.8; margin-top:1rem">
+                    Hasil clustering diimplementasikan dalam sistem web berbasis Flask dengan visualisasi
+                    interaktif Plotly dan peta tematik SIG (folium), memungkinkan pemerintah daerah
+                    mengidentifikasi wilayah prioritas pembangunan secara komprehensif.
+                </p>
+                <div class="mt-4">
+                    <div class="footer-tag"><i class="ph ph-user me-1"></i>Zulfajri · 200170272</div>
+                    <div class="footer-tag"><i class="ph ph-buildings me-1"></i>Teknik Informatika</div>
+                    <div class="footer-tag"><i class="ph ph-university me-1"></i>Universitas Malikussaleh</div>
+                    <div class="footer-tag"><i class="ph ph-calendar me-1"></i>2026</div>
+                </div>
+            </div>
+            <div class="col-lg-6 fade-up">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="p-3 text-center" style="background:white;border-radius:14px;border:1px solid #ddd">
+                            <i class="ph ph-database" style="font-size:2rem;color:var(--primary-color)"></i>
+                            <h6 class="fw-bold mt-2 mb-1">Sumber Data</h6>
+                            <p style="font-size:0.82rem;color:#666;margin:0">BPS Provinsi Aceh<br>23 Kab/Kota</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 text-center" style="background:white;border-radius:14px;border:1px solid #ddd">
+                            <i class="ph ph-code" style="font-size:2rem;color:var(--primary-color)"></i>
+                            <h6 class="fw-bold mt-2 mb-1">Teknologi</h6>
+                            <p style="font-size:0.82rem;color:#666;margin:0">Python · Scikit-Learn<br>Plotly · Folium · Flask</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 text-center" style="background:white;border-radius:14px;border:1px solid #ddd">
+                            <i class="ph ph-map-trifold" style="font-size:2rem;color:var(--primary-color)"></i>
+                            <h6 class="fw-bold mt-2 mb-1">Visualisasi</h6>
+                            <p style="font-size:0.82rem;color:#666;margin:0">Peta SIG Interaktif<br>(Leaflet/Folium)</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 text-center" style="background:white;border-radius:14px;border:1px solid #ddd">
+                            <i class="ph ph-target" style="font-size:2rem;color:var(--primary-color)"></i>
+                            <h6 class="fw-bold mt-2 mb-1">Target</h6>
+                            <p style="font-size:0.82rem;color:#666;margin:0">Kategori IPM<br>Rendah/Sedang/Tinggi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <h4><i class="ph ph-map-trifold me-2"></i>Clustering IPM Aceh</h4>
+                    <p>
+                        Sistem clustering wilayah Provinsi Aceh berdasarkan Indeks Pembangunan Manusia
+                        menggunakan perbandingan metode K-Means dan K-Medoids. Data historis 2018–2024
+                        digunakan untuk mengelompokkan 23 kabupaten/kota ke dalam 3 kategori IPM.
+                    </p>
+                    <div class="mt-3" style="color:rgba(255,255,255,0.65);font-size:0.88rem;line-height:2">
+                        <div><i class="ph ph-calendar me-2"></i>Periode Data: 2018 – 2024</div>
+                        <div><i class="ph ph-map-trifold me-2"></i>Objek: 23 Kabupaten/Kota Provinsi Aceh</div>
+                        <div><i class="ph ph-flow-arrow me-2"></i>Kategori: Rendah · Sedang · Tinggi</div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Metode Penelitian</h5>
+                    <ul>
+                        <li>K-Means Clustering</li>
+                        <li>K-Medoids (PAM)</li>
+                        <li>StandardScaler</li>
+                        <li>Elbow & Silhouette Method</li>
+                        <li>Principal Component Analysis</li>
+                        <li>Sistem Informasi Geografis</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Evaluasi & Tools</h5>
+                    <ul>
+                        <li>Silhouette Coefficient</li>
+                        <li>Davies-Bouldin Index</li>
+                        <li>Python · Scikit-Learn</li>
+                        <li>Plotly · Folium</li>
+                        <li>Jupyter Notebook</li>
+                        <li>Flask</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                &copy; {{ current_year }} · Zulfajri (200170272) ·
+                Teknik Informatika · Universitas Malikussaleh
+            </p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        navbar.style.background = window.scrollY > 80
+            ? 'rgba(255,255,255,0.99)'
+            : 'rgba(255,255,255,0.95)';
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
+    // Scroll fade-up animation
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

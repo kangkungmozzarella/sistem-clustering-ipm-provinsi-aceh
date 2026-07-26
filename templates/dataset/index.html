@@ -1,0 +1,900 @@
+{% extends "layouts/main_layout.html" %}
+
+{% block title %}Dataset - Clustering IPM Aceh{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* ── HERO OVERVIEW ── */
+    .dataset-overview {
+        background: linear-gradient(135deg, #1565C0, #0D47A1);
+        color: white;
+        border-radius: 18px;
+        padding: 1.8rem 2rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .dataset-overview::before {
+        content: '';
+        position: absolute;
+        top: -50px; right: -50px;
+        width: 180px; height: 180px;
+        background: rgba(255,255,255,0.06);
+        border-radius: 50%;
+    }
+
+    .dataset-overview::after {
+        content: '';
+        position: absolute;
+        bottom: -60px; left: -30px;
+        width: 150px; height: 150px;
+        background: rgba(255,255,255,0.04);
+        border-radius: 50%;
+    }
+
+    .overview-stat h3 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 2px;
+    }
+
+    .overview-stat p {
+        font-size: 0.82rem;
+        opacity: 0.82;
+        margin: 0;
+    }
+
+    /* ── STATS CARD ── */
+    .stats-card {
+        border-radius: 16px;
+        padding: 1.4rem;
+        background: white;
+        border: 1px solid #e8f0fe;
+        box-shadow: 0 4px 14px rgba(21,101,192,0.07);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        height: 100%;
+    }
+
+    .stats-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(21,101,192,0.12);
+    }
+
+    .stats-card h6 {
+        color: #1565C0;
+        font-weight: 700;
+        margin-bottom: 14px;
+        font-size: 0.9rem;
+    }
+
+    .stats-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 7px 0;
+        border-bottom: 1px solid #f0f4ff;
+        font-size: 0.84rem;
+    }
+
+    .stats-item:last-child { border-bottom: none; }
+    .stats-label { color: #6c757d; }
+    .stats-value { font-weight: 700; color: #0D1B2A; }
+
+    /* ── CARD ── */
+    .card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 4px 16px rgba(21,101,192,0.08);
+        transition: all 0.2s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(21,101,192,0.12);
+    }
+
+    /* ── TABEL DATASET ── */
+    .table-dataset thead th {
+        background: linear-gradient(135deg, #1565C0, #0D47A1);
+        color: white;
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-align: center !important;
+        vertical-align: middle;
+        border: none;
+        padding: 11px 10px;
+        white-space: nowrap;
+    }
+
+    .table-dataset tbody td {
+        text-align: center !important;
+        vertical-align: middle;
+        font-size: 0.84rem;
+        padding: 9px 10px;
+    }
+
+    .table-dataset tbody tr:hover { background: rgba(21,101,192,0.04); }
+
+    /* ── TABEL STATS KOLOM ── */
+    .table-stats thead th {
+        background: linear-gradient(135deg, #1565C0, #0D47A1);
+        color: white;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-align: center;
+        vertical-align: middle;
+        border: none;
+        padding: 10px 8px;
+    }
+
+    .table-stats tbody td {
+        text-align: center;
+        vertical-align: middle;
+        font-size: 0.82rem;
+        padding: 8px;
+    }
+
+    .table-stats tbody tr:hover { background: rgba(21,101,192,0.04); }
+
+    /* ── BADGE KOREKSI ── */
+    .price-badge {
+        padding: 3px 10px;
+        border-radius: 10px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    .price-up {
+        background: rgba(76,175,80,0.12);
+        color: #2E7D32;
+        border: 1px solid rgba(76,175,80,0.3);
+    }
+
+    .price-down {
+        background: rgba(244,67,54,0.12);
+        color: #C62828;
+        border: 1px solid rgba(244,67,54,0.3);
+    }
+
+    .price-neutral {
+        background: rgba(21,101,192,0.10);
+        color: #1565C0;
+        border: 1px solid rgba(21,101,192,0.2);
+    }
+
+    /* ── METHOD BADGE ── */
+    .method-badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .badge-kmeans {
+        background: rgba(21,101,192,0.1);
+        color: #1565C0;
+        border: 1px solid rgba(21,101,192,0.22);
+    }
+
+    .badge-kmedoids {
+        background: rgba(46,125,50,0.1);
+        color: #2E7D32;
+        border: 1px solid rgba(46,125,50,0.22);
+    }
+
+    /* ── INFO BOX ── */
+    .info-box {
+        background: rgba(21,101,192,0.05);
+        border: 1px solid rgba(21,101,192,0.15);
+        border-left: 4px solid #1565C0;
+        border-radius: 10px;
+        padding: 11px 15px;
+        font-size: 0.83rem;
+        color: #1565C0;
+    }
+
+    /* ── DATATABLES ── */
+    .dataTables_wrapper .dataTables_paginate { padding-top: 1rem; }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.4rem 0.7rem !important;
+        margin: 0 2px !important;
+        border-radius: 8px !important;
+        min-width: 36px !important;
+        text-align: center !important;
+        display: inline-block !important;
+        box-sizing: border-box !important;
+        font-size: 0.84rem !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: #1565C0 !important;
+        color: white !important;
+        border: 1px solid #1565C0 !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.current):not(.disabled) {
+        background: rgba(21,101,192,0.08) !important;
+        border: 1px solid #1565C0 !important;
+        color: #1565C0 !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+        opacity: 0.45;
+        cursor: not-allowed !important;
+    }
+
+    .dataTables_wrapper .dataTables_info  { padding-top: 1rem; font-size: 0.83rem; color: #6c757d; }
+    .dataTables_wrapper .dataTables_length { margin-bottom: 0.8rem; font-size: 0.83rem; }
+    .dataTables_wrapper .dataTables_filter { margin-bottom: 0.8rem; font-size: 0.83rem; }
+
+    /* ── ANIMASI ── */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0);    }
+    }
+
+    .anim-1 { animation: fadeInUp 0.5s ease-out 0.05s both; }
+    .anim-2 { animation: fadeInUp 0.5s ease-out 0.10s both; }
+    .anim-3 { animation: fadeInUp 0.5s ease-out 0.15s both; }
+    .anim-4 { animation: fadeInUp 0.5s ease-out 0.20s both; }
+    .anim-5 { animation: fadeInUp 0.5s ease-out 0.25s both; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="p-24">
+
+    <!-- ══════════════════════════════════════
+         PAGE TITLE
+    ══════════════════════════════════════ -->
+    <div class="card mb-20 anim-1">
+        <div class="card-body py-18 px-24">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-12">
+                <div>
+                    <h4 class="fw-bold mb-1">Dataset IPM Provinsi Aceh</h4>
+                    <p class="text-muted mb-0" style="font-size:0.87rem">
+                        Data Indeks Pembangunan Manusia 23 kabupaten/kota dari BPS Provinsi Aceh ·
+                        Periode
+                        {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2018–2024' }}
+                    </p>
+                </div>
+                <div class="d-flex gap-8 flex-wrap align-items-center">
+                    <span class="method-badge badge-kmeans">
+                        <i class="ph ph-circles-four me-1"></i>K-Means
+                    </span>
+                    <span class="method-badge badge-kmedoids">
+                        <i class="ph ph-map-pin me-1"></i>K-Medoids
+                    </span>
+                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addDataModal">
+                        <i class="ph ph-plus-circle me-1"></i>Tambah Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         OVERVIEW STATS
+    ══════════════════════════════════════ -->
+    <div class="dataset-overview anim-2">
+        <div class="row g-3" style="position:relative;z-index:1">
+
+            <div class="col-6 col-md-3 text-center overview-stat">
+                <h3>{{ dataset_info.total_rows if dataset_info and dataset_info.total_rows != '-' else '–' }}</h3>
+                <p>Total Baris Data</p>
+            </div>
+
+            <div class="col-6 col-md-3 text-center overview-stat">
+                <h3>{{ dataset_info.jumlah_wilayah if dataset_info and dataset_info.jumlah_wilayah != '-' else '–' }}</h3>
+                <p>Kabupaten/Kota</p>
+            </div>
+
+            <div class="col-6 col-md-3 text-center overview-stat">
+                <h3>{{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '–' }}</h3>
+                <p>Periode Data</p>
+            </div>
+
+            <div class="col-6 col-md-3 text-center overview-stat">
+                <h3>{{ dataset_info.baris_dikoreksi if dataset_info and dataset_info.baris_dikoreksi != '-' else '–' }}</h3>
+                <p>Baris Dikoreksi</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         BARIS 1: STATISTIK KOLOM + INFO STANDARISASI
+    ══════════════════════════════════════ -->
+    <div class="row gy-4 mb-20 anim-3">
+
+        <!-- Statistik IPM Komposit -->
+        <div class="col-lg-4">
+            <div class="stats-card">
+                <h6><i class="ph ph-chart-line me-2"></i>Statistik IPM Komposit</h6>
+                {% if ipm_stats %}
+                    <div class="stats-item">
+                        <span class="stats-label">Minimum</span>
+                        <span class="stats-value">{{ "%.2f"|format(ipm_stats.min) }}</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Maximum</span>
+                        <span class="stats-value">{{ "%.2f"|format(ipm_stats.max) }}</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Mean</span>
+                        <span class="stats-value">{{ "%.2f"|format(ipm_stats.mean) }}</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-label">Std Dev</span>
+                        <span class="stats-value">{{ "%.2f"|format(ipm_stats.std) }}</span>
+                    </div>
+                {% else %}
+                    <p class="text-muted" style="font-size:0.83rem">
+                        Data belum tersedia. Jalankan notebook terlebih dahulu.
+                    </p>
+                {% endif %}
+
+                <h6 class="mt-16"><i class="ph ph-calendar me-2"></i>Periode Data</h6>
+                <div class="stats-item">
+                    <span class="stats-label">Tahun</span>
+                    <span class="stats-value">
+                        {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '–' }}
+                    </span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">Sumber</span>
+                    <span class="stats-value">BPS Provinsi Aceh</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">Target Clustering</span>
+                    <span class="stats-value" style="font-size:0.78rem">UHH, HLS, RLS, Pengeluaran</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Kolom Dataset -->
+        <div class="col-lg-4">
+            <div class="stats-card">
+                <h6><i class="ph ph-columns me-2"></i>Kolom Dataset</h6>
+                {% for col, desc in [
+                    ('bps_kode_kabupaten_kota', 'Kode wilayah BPS'),
+                    ('bps_nama_kabupaten_kota', 'Nama kabupaten/kota'),
+                    ('tahun',                   'Tahun data'),
+                    ('uhh',                     'Usia Harapan Hidup ★'),
+                    ('hls',                     'Harapan Lama Sekolah ★'),
+                    ('rls',                     'Rata-rata Lama Sekolah ★'),
+                    ('pengeluaran_ribu_rp',     'Pengeluaran per Kapita ★'),
+                    ('ipm_komposit',            'Skor IPM gabungan'),
+                    ('sumber_ipm',              'Sumber data IPM')
+                ] %}
+                    <div class="stats-item">
+                        <span class="stats-label">{{ col }}</span>
+                        <span class="stats-value" style="font-size:0.76rem">{{ desc }}</span>
+                    </div>
+                {% endfor %}
+
+                <div class="info-box mt-14">
+                    <i class="ph ph-star me-1"></i>
+                    Kolom bertanda <strong>★</strong> dipakai sebagai 4 fitur input clustering K-Means & K-Medoids.
+                </div>
+            </div>
+        </div>
+
+        <!-- Standarisasi & Sumber IPM -->
+        <div class="col-lg-4">
+            <div class="stats-card">
+                <h6><i class="ph ph-sliders me-2"></i>Standarisasi Fitur</h6>
+                <div class="stats-item">
+                    <span class="stats-label">Metode</span>
+                    <span class="stats-value">StandardScaler</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">Formula</span>
+                    <span class="stats-value" style="font-size:0.78rem">(X − mean) / std</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">Jumlah Fitur</span>
+                    <span class="stats-value">4</span>
+                </div>
+
+                <h6 class="mt-16"><i class="ph ph-tag me-2"></i>Sumber IPM</h6>
+                {% if sumber_counts %}
+                    {% for sumber, jumlah in sumber_counts.items() %}
+                        <div class="stats-item">
+                            <span class="stats-label">{{ sumber }}</span>
+                            <span class="stats-value">{{ jumlah }} baris</span>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted" style="font-size:0.83rem">Belum tersedia.</p>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         BARIS 2: MISSING VALUES + DISTRIBUSI TAHUN
+    ══════════════════════════════════════ -->
+    <div class="row gy-4 mb-20 anim-4">
+
+        <!-- Missing Values -->
+        <div class="col-lg-5">
+            <div class="card h-100">
+                <div class="card-body p-20">
+                    <h6 class="fw-bold mb-14" style="color:#0D1B2A;font-size:0.9rem">
+                        <i class="ph ph-check-circle me-2" style="color:#4CAF50"></i>Kualitas Data
+                    </h6>
+
+                    {% if dataset_info and dataset_info.missing_values %}
+                        {% set has_missing = dataset_info.missing_values.values()|list|select('>', 0)|list|length > 0 %}
+                        {% if not has_missing %}
+                            <div style="background:rgba(76,175,80,0.08);border:1px solid rgba(76,175,80,0.2);border-radius:12px;padding:14px;text-align:center;margin-bottom:14px">
+                                <i class="ph ph-check-circle" style="font-size:2rem;color:#4CAF50"></i>
+                                <p class="fw-bold mb-0 mt-6" style="color:#2E7D32;font-size:0.9rem">Tidak ada missing values</p>
+                                <p class="mb-0" style="font-size:0.78rem;color:#6c757d">Semua kolom lengkap</p>
+                            </div>
+                        {% endif %}
+
+                        <div class="table-responsive">
+                            <table class="table table-sm mb-0 table-stats">
+                                <thead>
+                                    <tr>
+                                        <th>Kolom</th>
+                                        <th>Missing</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for col, val in dataset_info.missing_values.items() %}
+                                        <tr>
+                                            <td style="text-align:center;font-weight:600">{{ col }}</td>
+                                            <td>{{ val }}</td>
+                                            <td>
+                                                {% if val == 0 %}
+                                                    <span style="background:rgba(76,175,80,0.12);color:#2E7D32;border:1px solid rgba(76,175,80,0.3);border-radius:8px;padding:2px 8px;font-size:0.75rem;font-weight:700">
+                                                        ✓ Lengkap
+                                                    </span>
+                                                {% else %}
+                                                    <span style="background:rgba(244,67,54,0.12);color:#C62828;border:1px solid rgba(244,67,54,0.3);border-radius:8px;padding:2px 8px;font-size:0.75rem;font-weight:700">
+                                                        ✗ {{ val }} kosong
+                                                    </span>
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted" style="font-size:0.83rem">
+                            Data belum tersedia. Jalankan notebook terlebih dahulu.
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Distribusi per tahun -->
+        <div class="col-lg-7">
+            <div class="card h-100">
+                <div class="card-body p-20">
+                    <h6 class="fw-bold mb-14" style="color:#0D1B2A;font-size:0.9rem">
+                        <i class="ph ph-calendar me-2"></i>Distribusi Data per Tahun
+                    </h6>
+
+                    {% if rows_per_tahun %}
+                        {% set max_rows = rows_per_tahun.values()|max %}
+                        {% for tahun, jumlah in rows_per_tahun.items() %}
+                            <div style="margin-bottom:14px">
+                                <div class="d-flex justify-content-between mb-4" style="font-size:0.83rem">
+                                    <span class="fw-bold">{{ tahun }}</span>
+                                    <span style="color:#6c757d">{{ jumlah }} kabupaten/kota</span>
+                                </div>
+                                <div style="background:#e9ecef;border-radius:6px;height:7px;overflow:hidden">
+                                    <div style="
+                                        width:{{ (jumlah / max_rows * 100) if max_rows else 0 }}%;
+                                        height:100%;
+                                        background:#1565C0;
+                                        border-radius:6px;
+                                        transition:width 0.8s ease;
+                                    "></div>
+                                </div>
+                            </div>
+                        {% endfor %}
+
+                        <div class="info-box mt-14">
+                            <i class="ph ph-info me-2"></i>
+                            Setiap tahun mencakup seluruh kabupaten/kota Provinsi Aceh yang memiliki data IPM resmi BPS.
+                        </div>
+                    {% else %}
+                        <p class="text-muted" style="font-size:0.83rem">
+                            Data belum tersedia. Jalankan notebook terlebih dahulu.
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         TABEL DATASET LENGKAP
+    ══════════════════════════════════════ -->
+    <div class="card anim-5">
+        <div class="card-body p-24">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-12 mb-18">
+                <div>
+                    <h5 class="fw-bold mb-1" style="color:#0D1B2A">
+                        <i class="ph ph-table me-2"></i>Data IPM Lengkap
+                    </h5>
+                    <p class="text-muted mb-0" style="font-size:0.82rem">
+                        23 Kabupaten/Kota Provinsi Aceh · 4 Indikator IPM
+                    </p>
+                </div>
+                <div class="d-flex gap-8 flex-wrap align-items-center">
+                    <span style="font-size:0.78rem;color:#6c757d">
+                        <i class="ph ph-download me-1"></i>
+                        Sumber: <strong>BPS Provinsi Aceh</strong>
+                    </span>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table id="datasetTable" class="table table-hover table-dataset">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kab/Kota</th>
+                            <th>Tahun</th>
+                            <th>UHH</th>
+                            <th>HLS</th>
+                            <th>RLS</th>
+                            <th>Pengeluaran (Ribu Rp)</th>
+                            <th>IPM Komposit</th>
+                            <th>Koreksi</th>
+                            <th>Sumber IPM</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if datasets %}
+                            {% for row in datasets %}
+                                <tr>
+                                    <td>{{ loop.index }}</td>
+                                    <td style="white-space:nowrap;text-align:center;font-weight:600">{{ row.bps_nama_kabupaten_kota }}</td>
+                                    <td>{{ row.tahun }}</td>
+                                    <td>{{ "%.2f"|format(row.uhh) }}</td>
+                                    <td>{{ "%.2f"|format(row.hls) }}</td>
+                                    <td>{{ "%.2f"|format(row.rls) }}</td>
+                                    <td>{{ "{:,.0f}".format(row.pengeluaran_ribu_rp) }}</td>
+                                    <td><strong>{{ "%.2f"|format(row.ipm_komposit) }}</strong></td>
+                                    <td>
+                                        {% if row.pengeluaran_dikoreksi %}
+                                            <span class="price-badge price-down">Dikoreksi</span>
+                                        {% else %}
+                                            <span class="price-badge price-up">Resmi</span>
+                                        {% endif %}
+                                    </td>
+                                    <td style="font-size:0.78rem">{{ row.sumber_ipm }}</td>
+                                    <td style="white-space:nowrap">
+                                        <button type="button" class="btn btn-sm btn-primary btn-edit-row me-1"
+                                                data-bs-toggle="modal" data-bs-target="#editDataModal"
+                                                data-kode="{{ row.bps_kode_kabupaten_kota }}"
+                                                data-nama="{{ row.bps_nama_kabupaten_kota }}"
+                                                data-tahun="{{ row.tahun }}"
+                                                data-uhh="{{ row.uhh }}"
+                                                data-hls="{{ row.hls }}"
+                                                data-rls="{{ row.rls }}"
+                                                data-pengeluaran="{{ row.pengeluaran_ribu_rp }}"
+                                                data-ipm="{{ row.ipm_komposit }}"
+                                                data-sumber="{{ row.sumber_ipm }}"
+                                                data-dikoreksi="{{ 'true' if row.pengeluaran_dikoreksi else 'false' }}"
+                                                title="Edit data">
+                                            <i class="ph ph-pencil-simple"></i>
+                                        </button>
+                                        <form action="{{ url_for('hapus_dataset') }}" method="POST" class="d-inline form-hapus-row">
+                                            <input type="hidden" name="bps_kode_kabupaten_kota" value="{{ row.bps_kode_kabupaten_kota }}">
+                                            <input type="hidden" name="tahun" value="{{ row.tahun }}">
+                                            <button type="submit" class="btn btn-sm btn-danger" title="Hapus data">
+                                                <i class="ph ph-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="11" class="text-center py-5">
+                                    <i class="ph ph-database" style="font-size:2.5rem;color:#BBDEFB;display:block;margin-bottom:12px"></i>
+                                    <strong style="color:#6c757d">Data belum tersedia</strong>
+                                    <p class="text-muted mt-4 mb-0" style="font-size:0.82rem">
+                                        Jalankan notebook <code>train.ipynb</code> untuk memuat dataset IPM.
+                                    </p>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         MODAL TAMBAH DATA
+    ══════════════════════════════════════ -->
+    <div class="modal fade" id="addDataModal" tabindex="-1" aria-labelledby="addDataModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background:linear-gradient(135deg,#1565C0,#0D47A1);color:white">
+                    <h5 class="modal-title" id="addDataModalLabel">
+                        <i class="ph ph-plus-circle me-2"></i>Tambah Data IPM Baru
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ url_for('tambah_dataset') }}" method="POST">
+                    <div class="modal-body">
+                        <div class="info-box mb-16">
+                            <i class="ph ph-info me-1"></i>
+                            Setelah data disimpan, seluruh proses clustering (K-Means &amp; K-Medoids), evaluasi,
+                            dan visualisasi akan otomatis dijalankan ulang. Proses ini bisa memakan waktu
+                            beberapa detik.
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label">Kabupaten/Kota</label>
+                                <select name="wilayah" id="wilayahSelect" class="form-select" required>
+                                    <option value="" selected disabled>Pilih kabupaten/kota</option>
+                                    {% for w in wilayah_list %}
+                                        <option value="{{ w.bps_kode_kabupaten_kota }}|{{ w.bps_nama_kabupaten_kota }}">
+                                            {{ w.bps_nama_kabupaten_kota }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                <input type="hidden" name="bps_kode_kabupaten_kota" id="bpsKode">
+                                <input type="hidden" name="bps_nama_kabupaten_kota" id="bpsNama">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Tahun</label>
+                                <input type="number" name="tahun" class="form-control" min="2000" max="2100" required>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">UHH ★</label>
+                                <input type="number" step="0.01" name="uhh" class="form-control" placeholder="cth. 68.50" required>
+                                <small class="text-muted">Usia Harapan Hidup (tahun)</small>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">HLS ★</label>
+                                <input type="number" step="0.01" name="hls" class="form-control" placeholder="cth. 14.20" required>
+                                <small class="text-muted">Harapan Lama Sekolah (tahun)</small>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">RLS ★</label>
+                                <input type="number" step="0.01" name="rls" class="form-control" placeholder="cth. 9.50" required>
+                                <small class="text-muted">Rata-rata Lama Sekolah (tahun)</small>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Pengeluaran ★</label>
+                                <input type="number" step="0.01" name="pengeluaran_ribu_rp" class="form-control" placeholder="cth. 9000" required>
+                                <small class="text-muted">Ribu Rp/kapita/tahun</small>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">IPM Komposit</label>
+                                <input type="number" step="0.01" name="ipm_komposit" class="form-control" placeholder="cth. 72.30" required>
+                                <small class="text-muted">Skor IPM gabungan hasil perhitungan BPS/formula</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Sumber IPM</label>
+                                <select name="sumber_ipm" class="form-select">
+                                    <option value="Resmi BPS">Resmi BPS</option>
+                                    <option value="Dihitung (formula tervalidasi)" selected>Dihitung (formula tervalidasi)</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="pengeluaran_dikoreksi" id="pengeluaranDikoreksi">
+                                    <label class="form-check-label" for="pengeluaranDikoreksi" style="font-size:0.85rem">
+                                        Nilai pengeluaran dikoreksi dari data sumber (anomali)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="ph ph-x me-1"></i>Batal
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="ph ph-check me-1"></i>Simpan &amp; Jalankan Clustering
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         MODAL EDIT DATA
+    ══════════════════════════════════════ -->
+    <div class="modal fade" id="editDataModal" tabindex="-1" aria-labelledby="editDataModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background:linear-gradient(135deg,#1565C0,#0D47A1);color:white">
+                    <h5 class="modal-title" id="editDataModalLabel">
+                        <i class="ph ph-pencil-simple me-2"></i>Edit Data IPM
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ url_for('edit_dataset') }}" method="POST">
+                    <div class="modal-body">
+                        <div class="info-box mb-16">
+                            <i class="ph ph-info me-1"></i>
+                            Setelah data disimpan, seluruh proses clustering (K-Means &amp; K-Medoids), evaluasi,
+                            dan visualisasi akan otomatis dijalankan ulang.
+                        </div>
+
+                        <input type="hidden" name="kode_asli" id="editKodeAsli">
+                        <input type="hidden" name="tahun_asli" id="editTahunAsli">
+
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label">Kabupaten/Kota</label>
+                                <select name="wilayah" id="editWilayahSelect" class="form-select" required>
+                                    {% for w in wilayah_list %}
+                                        <option value="{{ w.bps_kode_kabupaten_kota }}|{{ w.bps_nama_kabupaten_kota }}">
+                                            {{ w.bps_nama_kabupaten_kota }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                <input type="hidden" name="bps_kode_kabupaten_kota" id="editBpsKode">
+                                <input type="hidden" name="bps_nama_kabupaten_kota" id="editBpsNama">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Tahun</label>
+                                <input type="number" name="tahun" id="editTahun" class="form-control" min="2000" max="2100" required>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label class="form-label">UHH ★</label>
+                                <input type="number" step="0.01" name="uhh" id="editUhh" class="form-control" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">HLS ★</label>
+                                <input type="number" step="0.01" name="hls" id="editHls" class="form-control" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">RLS ★</label>
+                                <input type="number" step="0.01" name="rls" id="editRls" class="form-control" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Pengeluaran ★</label>
+                                <input type="number" step="0.01" name="pengeluaran_ribu_rp" id="editPengeluaran" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">IPM Komposit</label>
+                                <input type="number" step="0.01" name="ipm_komposit" id="editIpm" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Sumber IPM</label>
+                                <select name="sumber_ipm" id="editSumber" class="form-select">
+                                    <option value="Resmi BPS">Resmi BPS</option>
+                                    <option value="Dihitung (formula tervalidasi)">Dihitung (formula tervalidasi)</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="pengeluaran_dikoreksi" id="editDikoreksi">
+                                    <label class="form-check-label" for="editDikoreksi" style="font-size:0.85rem">
+                                        Nilai pengeluaran dikoreksi dari data sumber (anomali)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            <i class="ph ph-x me-1"></i>Batal
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="ph ph-check me-1"></i>Simpan &amp; Jalankan Clustering
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div><!-- end p-24 -->
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    $(document).ready(function () {
+        $('#datasetTable').DataTable({
+            pageLength: 25,
+            order: [[2, 'asc'], [1, 'asc']],
+            language: {
+                search: "Cari:",
+                lengthMenu: "Tampilkan _MENU_ data",
+                info: "Menampilkan _START_ – _END_ dari _TOTAL_ data",
+                infoEmpty: "Tidak ada data",
+                infoFiltered: "(difilter dari _MAX_ data)",
+                zeroRecords: "Tidak ada data yang cocok",
+                paginate: {
+                    first    : "&laquo;",
+                    last     : "&raquo;",
+                    next     : "&rsaquo;",
+                    previous : "&lsaquo;"
+                }
+            },
+            columnDefs: [
+                { targets: [8, 10], orderable: false }
+            ]
+        });
+
+        // Auto-hide flash messages
+        setTimeout(function () {
+            $('.alert').fadeOut('slow');
+        }, 5000);
+
+        // Pisahkan value select wilayah ("kode|nama") ke hidden input sebelum submit
+        $('#wilayahSelect').on('change', function () {
+            var parts = $(this).val().split('|');
+            $('#bpsKode').val(parts[0]);
+            $('#bpsNama').val(parts[1]);
+        });
+        $('#editWilayahSelect').on('change', function () {
+            var parts = $(this).val().split('|');
+            $('#editBpsKode').val(parts[0]);
+            $('#editBpsNama').val(parts[1]);
+        });
+
+        // Isi modal edit dengan data baris yang diklik
+        $(document).on('click', '.btn-edit-row', function () {
+            var d = $(this).data();
+
+            $('#editKodeAsli').val(d.kode);
+            $('#editTahunAsli').val(d.tahun);
+
+            $('#editWilayahSelect').val(d.kode + '|' + d.nama);
+            $('#editBpsKode').val(d.kode);
+            $('#editBpsNama').val(d.nama);
+
+            $('#editTahun').val(d.tahun);
+            $('#editUhh').val(d.uhh);
+            $('#editHls').val(d.hls);
+            $('#editRls').val(d.rls);
+            $('#editPengeluaran').val(d.pengeluaran);
+            $('#editIpm').val(d.ipm);
+            $('#editSumber').val(d.sumber);
+            $('#editDikoreksi').prop('checked', d.dikoreksi === true || d.dikoreksi === 'true');
+        });
+
+        // Konfirmasi sebelum hapus data
+        $(document).on('submit', '.form-hapus-row', function (e) {
+            if (!confirm('Yakin ingin menghapus data ini? Clustering akan dijalankan ulang setelah data dihapus.')) {
+                e.preventDefault();
+                return false;
+            }
+            $(this).find('button[type=submit]').prop('disabled', true);
+        });
+
+        // Tampilkan loading state saat form tambah/edit data disubmit (proses re-clustering butuh waktu)
+        $('#addDataModal form, #editDataModal form').on('submit', function () {
+            $(this).find('button[type=submit]')
+                .prop('disabled', true)
+                .html('<i class="ph ph-spinner me-1"></i>Memproses clustering...');
+        });
+    });
+</script>
+{% endblock %}

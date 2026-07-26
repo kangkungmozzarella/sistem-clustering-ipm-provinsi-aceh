@@ -1,0 +1,816 @@
+{% extends "layouts/main_layout.html" %}
+
+{% block title %}Tentang Penelitian - Clustering IPM Aceh{% endblock %}
+
+{% block extra_css %}
+<style>
+    .card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        border: none;
+        border-radius: 16px;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(21, 101, 192, 0.15);
+    }
+
+    .card-header {
+        border-radius: 16px 16px 0 0 !important;
+        border: none;
+        font-weight: 600;
+        padding: 16px 20px;
+    }
+
+    /* ── HERO ── */
+    .hero-section {
+        background: linear-gradient(135deg, #1565C0, #0D47A1);
+        color: white;
+        border-radius: 18px;
+        padding: 3rem 2rem;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: -60px; right: -60px;
+        width: 250px; height: 250px;
+        background: rgba(255,255,255,0.06);
+        border-radius: 50%;
+    }
+
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        bottom: -80px; left: -40px;
+        width: 200px; height: 200px;
+        background: rgba(255,255,255,0.04);
+        border-radius: 50%;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.25);
+        color: white;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.84rem;
+        font-weight: 500;
+    }
+
+    /* ── STATS BOX ── */
+    .stats-box {
+        background: white;
+        border-radius: 12px;
+        padding: 1.2rem 1rem;
+        text-align: center;
+        border: 1px solid #e8f0fe;
+        transition: all 0.2s ease;
+    }
+
+    .stats-box:hover {
+        border-color: #1565C0;
+        box-shadow: 0 4px 16px rgba(21,101,192,0.12);
+    }
+
+    .stats-box h3 {
+        margin-bottom: 4px;
+        font-weight: 700;
+        font-size: 1.6rem;
+    }
+
+    .stats-box small { color: #6c757d; font-size: 0.78rem; }
+
+    /* ── GRADIENT HEADERS ── */
+    .bg-grad-blue     { background: linear-gradient(135deg, #1565C0, #0D47A1); }
+    .bg-grad-kmeans   { background: linear-gradient(135deg, #1565C0, #1976D2); }
+    .bg-grad-kmedoids { background: linear-gradient(135deg, #2E7D32, #43A047); }
+    .bg-grad-orange   { background: linear-gradient(135deg, #E65100, #FF9800); }
+    .bg-grad-dark     { background: linear-gradient(135deg, #263238, #37474F); }
+    .bg-grad-teal     { background: linear-gradient(135deg, #00695C, #00897B); }
+
+    /* ── METODE CARD ── */
+    .method-detail-card {
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    /* ── ALUR LANGKAH ── */
+    .step-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 10px 0;
+        border-bottom: 1px solid #f0f4ff;
+    }
+
+    .step-item:last-child { border-bottom: none; }
+
+    .step-num {
+        width: 30px; height: 30px;
+        background: linear-gradient(135deg, #1565C0, #0D47A1);
+        color: white;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.78rem; font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .step-content strong { font-size: 0.88rem; color: #0D1B2A; }
+    .step-content p { font-size: 0.82rem; color: #6c757d; margin: 0; }
+
+    /* ── INFO ROW ── */
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #f0f4ff;
+        font-size: 0.84rem;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+    .info-row .ilabel { color: #6c757d; }
+    .info-row .ivalue { font-weight: 700; color: #0D1B2A; }
+
+    /* ── TECH BADGE ── */
+    .tech-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(21,101,192,0.07);
+        border: 1px solid rgba(21,101,192,0.15);
+        color: #1565C0;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        margin: 3px;
+        transition: all 0.2s ease;
+    }
+
+    .tech-badge:hover {
+        background: rgba(21,101,192,0.15);
+        transform: translateY(-2px);
+    }
+
+    .tech-badge-green {
+        background: rgba(46,125,50,0.07);
+        border-color: rgba(46,125,50,0.18);
+        color: #2E7D32;
+    }
+
+    .tech-badge-green:hover { background: rgba(46,125,50,0.15); }
+
+    /* ── SCORE BADGE ── */
+    .score-good {
+        background: rgba(76,175,80,0.12);
+        color: #2E7D32;
+        border: 1px solid rgba(76,175,80,0.3);
+        border-radius: 10px;
+        padding: 3px 9px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    .score-fair {
+        background: rgba(255,152,0,0.12);
+        color: #E65100;
+        border: 1px solid rgba(255,152,0,0.3);
+        border-radius: 10px;
+        padding: 3px 9px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    .score-poor {
+        background: rgba(244,67,54,0.12);
+        color: #C62828;
+        border: 1px solid rgba(244,67,54,0.3);
+        border-radius: 10px;
+        padding: 3px 9px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        display: inline-block;
+    }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight-box {
+        background: rgba(21,101,192,0.05);
+        border: 1px solid rgba(21,101,192,0.15);
+        border-left: 4px solid #1565C0;
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 0.85rem;
+        color: #1565C0;
+        margin-top: 12px;
+    }
+
+    .highlight-box-green {
+        background: rgba(46,125,50,0.05);
+        border-color: rgba(46,125,50,0.15);
+        border-left-color: #2E7D32;
+        color: #2E7D32;
+    }
+
+    /* ── ANIMASI ── */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0);    }
+    }
+
+    .anim-1 { animation: fadeInUp 0.5s ease-out 0.05s both; }
+    .anim-2 { animation: fadeInUp 0.5s ease-out 0.10s both; }
+    .anim-3 { animation: fadeInUp 0.5s ease-out 0.15s both; }
+    .anim-4 { animation: fadeInUp 0.5s ease-out 0.20s both; }
+    .anim-5 { animation: fadeInUp 0.5s ease-out 0.25s both; }
+    .anim-6 { animation: fadeInUp 0.5s ease-out 0.30s both; }
+
+    @media (max-width: 768px) {
+        .hero-section { padding: 2rem 1.2rem; }
+        .hero-section h1 { font-size: 1.6rem; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="p-24">
+
+    <!-- ══════════════════════════════════════
+         HERO SECTION
+    ══════════════════════════════════════ -->
+    <div class="hero-section text-center anim-1" style="position:relative;z-index:1">
+        <div class="mb-3">
+            <i class="ph ph-map-trifold" style="font-size:4rem;opacity:0.9"></i>
+        </div>
+        <h1 class="fw-bold mb-2" style="font-size:1.85rem">Clustering Wilayah Berdasarkan IPM Provinsi Aceh</h1>
+        <p style="font-size:0.95rem;opacity:0.9;max-width:760px;margin:0 auto 1.5rem">
+            MENGGUNAKAN METODE <strong>K-MEANS</strong> DAN <strong>K-MEDOIDS</strong>
+            BERBASIS SISTEM INFORMASI GEOGRAFIS (SIG)
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-10">
+            <span class="hero-badge"><i class="ph ph-user"></i>Zulfajri · 200170272</span>
+            <span class="hero-badge"><i class="ph ph-buildings"></i>Teknik Informatika</span>
+            <span class="hero-badge"><i class="ph ph-university"></i>Universitas Malikussaleh</span>
+            <span class="hero-badge"><i class="ph ph-calendar"></i>Data {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2018–2024' }}</span>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         BARIS 1: TENTANG + RINGKASAN HASIL
+    ══════════════════════════════════════ -->
+    <div class="row gy-4 mb-24 anim-2">
+
+        <div class="col-lg-8">
+            <div class="card h-100">
+                <div class="card-header bg-grad-blue text-white">
+                    <h5 class="mb-0"><i class="ph ph-book-open me-2"></i>Tentang Penelitian</h5>
+                </div>
+                <div class="card-body p-24">
+                    <h6 class="fw-bold mb-8" style="color:#1565C0">Latar Belakang</h6>
+                    <p style="font-size:0.88rem;color:#555;line-height:1.75" class="mb-16">
+                        Indeks Pembangunan Manusia (IPM) merupakan indikator utama untuk mengukur capaian
+                        pembangunan manusia di suatu wilayah dari dimensi kesehatan, pendidikan, dan ekonomi.
+                        Ketimpangan IPM antar kabupaten/kota di Provinsi Aceh menyulitkan pemerintah daerah
+                        dalam menentukan prioritas kebijakan pembangunan secara objektif. Penelitian ini
+                        menggunakan <strong>K-Means</strong> dan <strong>K-Medoids</strong> — dua metode
+                        partitional clustering — untuk mengelompokkan wilayah berdasarkan profil IPM-nya.
+                    </p>
+
+                    <h6 class="fw-bold mb-8" style="color:#2E7D32">Tujuan Penelitian</h6>
+                    <ul style="font-size:0.87rem;color:#555;line-height:1.9" class="mb-16">
+                        <li>Mengimplementasikan metode K-Means dan K-Medoids untuk clustering wilayah berdasarkan IPM</li>
+                        <li>Membandingkan kualitas cluster kedua metode menggunakan Silhouette Coefficient dan Davies-Bouldin Index</li>
+                        <li>Menentukan jumlah cluster optimal melalui elbow method dan silhouette score</li>
+                        <li>Memvisualisasikan hasil clustering dalam peta tematik Sistem Informasi Geografis (SIG)</li>
+                    </ul>
+
+                    <h6 class="fw-bold mb-8" style="color:#E65100">Data & Sumber</h6>
+                    <p style="font-size:0.87rem;color:#555;line-height:1.75" class="mb-0">
+                        Data IPM <strong>23 kabupaten/kota</strong> Provinsi Aceh diperoleh dari
+                        <strong>Badan Pusat Statistik (BPS) Provinsi Aceh</strong> mencakup periode
+                        {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2018–2024' }}.
+                        Empat indikator mentah digunakan sebagai fitur clustering: Usia Harapan Hidup (UHH),
+                        Harapan Lama Sekolah (HLS), Rata-rata Lama Sekolah (RLS), dan Pengeluaran per Kapita.
+                        Beberapa baris data pengeluaran tahun 2021 dikoreksi karena anomali pada sumber data resmi.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-body p-20">
+                    <h6 class="fw-bold text-center mb-16" style="color:#0D1B2A">
+                        <i class="ph ph-chart-bar me-2"></i>Ringkasan Penelitian
+                    </h6>
+
+                    <div class="stats-box mb-10">
+                        <h3 style="color:#1565C0">{{ dataset_info.jumlah_wilayah if dataset_info and dataset_info.jumlah_wilayah != '-' else '23' }}</h3>
+                        <small>Kabupaten/Kota Provinsi Aceh</small>
+                    </div>
+
+                    <div class="stats-box mb-10">
+                        <h3 style="color:#2E7D32">2</h3>
+                        <small>Metode Clustering Dibandingkan</small>
+                    </div>
+
+                    <div class="stats-box mb-10">
+                        <h3 style="color:#E65100">3</h3>
+                        <small>Kategori Cluster (Rendah/Sedang/Tinggi)</small>
+                    </div>
+
+                    <div class="stats-box mb-10">
+                        <h3 style="color:#7B1FA2">2</h3>
+                        <small>Metrik Evaluasi (Silhouette · Davies-Bouldin)</small>
+                    </div>
+
+                    <div class="stats-box">
+                        {% if best_method and best_method != '-' %}
+                            <h3 style="color:#1565C0;font-size:1.3rem">{{ best_method }}</h3>
+                            <small>Metode Terbaik (Silhouette Coefficient)</small>
+                        {% else %}
+                            <h3 style="color:#aaa;font-size:1.1rem">–</h3>
+                            <small>Metode Terbaik (belum diproses)</small>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         BARIS 2: K-MEANS + K-MEDOIDS
+    ══════════════════════════════════════ -->
+    <div class="row gy-4 mb-24 anim-3">
+
+        <!-- K-Means -->
+        <div class="col-lg-6">
+            <div class="card method-detail-card h-100">
+                <div class="card-header bg-grad-kmeans text-white">
+                    <h5 class="mb-0"><i class="ph ph-circles-four me-2"></i>K-Means</h5>
+                </div>
+                <div class="card-body p-20">
+                    <p style="font-size:0.87rem;color:#555;line-height:1.75" class="mb-16">
+                        <strong>K-Means</strong> adalah algoritma centroid-based clustering yang membagi data
+                        ke dalam K cluster dengan meminimalkan jarak kuadrat antar titik data dan centroid
+                        (titik rata-rata) clusternya, melalui iterasi <em>Lloyd's algorithm</em> hingga konvergen.
+                    </p>
+
+                    <h6 class="fw-bold mb-10" style="color:#1565C0;font-size:0.85rem">Karakteristik & Parameter</h6>
+                    <div class="info-row">
+                        <span class="ilabel">Representasi Cluster</span>
+                        <span class="ivalue">Centroid (rata-rata)</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Fitur Input</span>
+                        <span class="ivalue">UHH, HLS, RLS, Pengeluaran</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Jarak</span>
+                        <span class="ivalue">Euclidean</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Inisialisasi</span>
+                        <span class="ivalue">n_init = 10 (k-means++)</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">K Optimal</span>
+                        <span class="ivalue">3</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Kompleksitas</span>
+                        <span class="ivalue">O(n · k · d · iterasi)</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Implementasi</span>
+                        <span class="ivalue">scikit-learn KMeans</span>
+                    </div>
+
+                    {% if evaluasi and evaluasi['K-Means'] %}
+                        <h6 class="fw-bold mt-14 mb-10" style="color:#1565C0;font-size:0.85rem">
+                            Hasil Evaluasi
+                        </h6>
+                        <div class="info-row">
+                            <span class="ilabel">Silhouette Coefficient</span>
+                            <span class="ivalue">{{ "%.4f"|format(evaluasi['K-Means']['Silhouette Coefficient']) }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="ilabel">Davies-Bouldin Index</span>
+                            <span class="ivalue">{{ "%.4f"|format(evaluasi['K-Means']['Davies-Bouldin Index']) }}</span>
+                        </div>
+                    {% endif %}
+
+                    <div class="highlight-box mt-14">
+                        <i class="ph ph-info me-2"></i>
+                        K-Means cocok untuk dataset berukuran besar karena efisien secara komputasi, namun
+                        sensitif terhadap outlier karena centroid dipengaruhi seluruh anggota cluster.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- K-Medoids -->
+        <div class="col-lg-6">
+            <div class="card method-detail-card h-100">
+                <div class="card-header bg-grad-kmedoids text-white">
+                    <h5 class="mb-0"><i class="ph ph-map-pin me-2"></i>K-Medoids (PAM)</h5>
+                </div>
+                <div class="card-body p-20">
+                    <p style="font-size:0.87rem;color:#555;line-height:1.75" class="mb-16">
+                        <strong>K-Medoids</strong> menggunakan algoritma <em>Partitioning Around Medoids (PAM)</em>
+                        yang merepresentasikan setiap cluster dengan objek data nyata (medoid), bukan rata-rata.
+                        Pendekatan ini membuatnya lebih tahan terhadap outlier dibanding K-Means.
+                    </p>
+
+                    <h6 class="fw-bold mb-10" style="color:#2E7D32;font-size:0.85rem">Karakteristik & Parameter</h6>
+                    <div class="info-row">
+                        <span class="ilabel">Representasi Cluster</span>
+                        <span class="ivalue">Medoid (objek nyata)</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Fitur Input</span>
+                        <span class="ivalue">UHH, HLS, RLS, Pengeluaran</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Jarak</span>
+                        <span class="ivalue">Euclidean</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Strategi</span>
+                        <span class="ivalue">Tukar medoid jika cost menurun</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">K Optimal</span>
+                        <span class="ivalue">3</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Kompleksitas</span>
+                        <span class="ivalue">O(n² · k) per iterasi</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Implementasi</span>
+                        <span class="ivalue">Custom (kmedoids_pam)</span>
+                    </div>
+
+                    {% if evaluasi and evaluasi['K-Medoids'] %}
+                        <h6 class="fw-bold mt-14 mb-10" style="color:#2E7D32;font-size:0.85rem">
+                            Hasil Evaluasi
+                        </h6>
+                        <div class="info-row">
+                            <span class="ilabel">Silhouette Coefficient</span>
+                            <span class="ivalue">{{ "%.4f"|format(evaluasi['K-Medoids']['Silhouette Coefficient']) }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="ilabel">Davies-Bouldin Index</span>
+                            <span class="ivalue">{{ "%.4f"|format(evaluasi['K-Medoids']['Davies-Bouldin Index']) }}</span>
+                        </div>
+                    {% endif %}
+
+                    <div class="highlight-box highlight-box-green mt-14">
+                        <i class="ph ph-info me-2"></i>
+                        K-Medoids lebih cocok ketika data memiliki anomali/koreksi nilai (seperti data
+                        pengeluaran 2021), karena medoid tidak terdistorsi oleh nilai ekstrem.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         BARIS 3: ALUR PENELITIAN + EVALUASI
+    ══════════════════════════════════════ -->
+    <div class="row gy-4 mb-24 anim-4">
+
+        <!-- Alur Penelitian -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header bg-grad-orange text-white">
+                    <h5 class="mb-0"><i class="ph ph-list-numbers me-2"></i>Alur Penelitian</h5>
+                </div>
+                <div class="card-body p-20">
+                    <div class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-content">
+                            <strong>Pengumpulan Data</strong>
+                            <p>Data IPM 23 kabupaten/kota dari BPS Provinsi Aceh, periode {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2018–2024' }}</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-content">
+                            <strong>Eksplorasi & Pembersihan Data</strong>
+                            <p>Cek missing values, distribusi IPM, dan koreksi anomali pengeluaran 2021</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-content">
+                            <strong>Standarisasi Fitur</strong>
+                            <p>StandardScaler pada 4 indikator: UHH, HLS, RLS, Pengeluaran per Kapita</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">4</div>
+                        <div class="step-content">
+                            <strong>Penentuan K Optimal</strong>
+                            <p>Elbow method & Silhouette Score untuk K=2 hingga 8</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">5</div>
+                        <div class="step-content">
+                            <strong>Training Clustering</strong>
+                            <p>K-Means (scikit-learn) dan K-Medoids (implementasi PAM custom)</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">6</div>
+                        <div class="step-content">
+                            <strong>Evaluasi & Perbandingan</strong>
+                            <p>Silhouette Coefficient dan Davies-Bouldin Index kedua metode</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">7</div>
+                        <div class="step-content">
+                            <strong>Visualisasi PCA & SIG</strong>
+                            <p>Reduksi dimensi PCA 2D dan peta tematik per tahun (folium)</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-num">8</div>
+                        <div class="step-content">
+                            <strong>Implementasi Flask</strong>
+                            <p>Web application dashboard dengan visualisasi interaktif Plotly & peta SIG</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evaluasi & Teknologi -->
+        <div class="col-lg-6">
+            <div class="card mb-16">
+                <div class="card-header bg-grad-teal text-white">
+                    <h5 class="mb-0"><i class="ph ph-chart-bar me-2"></i>Metrik Evaluasi</h5>
+                </div>
+                <div class="card-body p-20">
+                    <div class="info-row">
+                        <span class="ilabel"><strong>Silhouette Coefficient</strong></span>
+                        <span class="ivalue" style="color:#1565C0;font-size:0.78rem">Rentang -1..1, semakin tinggi semakin baik</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel"><strong>Davies-Bouldin Index</strong></span>
+                        <span class="ivalue" style="color:#E65100;font-size:0.78rem">Semakin rendah semakin baik</span>
+                    </div>
+
+                    <div class="mt-14" style="font-size:0.82rem;color:#555">
+                        <p class="mb-6"><strong>Interpretasi Silhouette:</strong></p>
+                        <div class="d-flex flex-wrap gap-6">
+                            <span class="score-good">≥ 0.50 → Sangat Baik</span>
+                            <span class="score-fair">0.25 – 0.50 → Cukup</span>
+                            <span class="score-poor">&lt; 0.25 → Lemah</span>
+                        </div>
+                    </div>
+
+                    {% if evaluasi and evaluasi['K-Means'] and evaluasi['K-Medoids'] %}
+                        <div class="mt-14" style="background:#f8f9ff;border-radius:10px;padding:12px">
+                            <p style="font-size:0.75rem;color:#90a4c8;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">
+                                Hasil Evaluasi
+                            </p>
+                            <div class="info-row">
+                                <span class="ilabel">Silhouette K-Means</span>
+                                <span class="ivalue">
+                                    <span class="{% if evaluasi['K-Means']['Silhouette Coefficient'] >= 0.5 %}score-good{% elif evaluasi['K-Means']['Silhouette Coefficient'] >= 0.25 %}score-fair{% else %}score-poor{% endif %}">
+                                        {{ "%.4f"|format(evaluasi['K-Means']['Silhouette Coefficient']) }}
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="info-row">
+                                <span class="ilabel">Silhouette K-Medoids</span>
+                                <span class="ivalue">
+                                    <span class="{% if evaluasi['K-Medoids']['Silhouette Coefficient'] >= 0.5 %}score-good{% elif evaluasi['K-Medoids']['Silhouette Coefficient'] >= 0.25 %}score-fair{% else %}score-poor{% endif %}">
+                                        {{ "%.4f"|format(evaluasi['K-Medoids']['Silhouette Coefficient']) }}
+                                    </span>
+                                </span>
+                            </div>
+                            {% if best_method and best_method != '-' %}
+                                <div class="info-row">
+                                    <span class="ilabel">Metode Terbaik</span>
+                                    <span class="ivalue" style="color:#1565C0">{{ best_method }}</span>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Teknologi -->
+            <div class="card">
+                <div class="card-header bg-grad-dark text-white">
+                    <h5 class="mb-0"><i class="ph ph-code me-2"></i>Teknologi yang Digunakan</h5>
+                </div>
+                <div class="card-body p-20">
+                    <p style="font-size:0.78rem;color:#90a4c8;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">
+                        Machine Learning & Analisis
+                    </p>
+                    <div class="mb-14">
+                        <span class="tech-badge"><i class="ph ph-circles-four"></i>Scikit-learn</span>
+                        <span class="tech-badge"><i class="ph ph-map-pin"></i>K-Medoids Custom</span>
+                        <span class="tech-badge"><i class="ph ph-chart-scatter"></i>PCA</span>
+                        <span class="tech-badge"><i class="ph ph-table"></i>Pandas</span>
+                        <span class="tech-badge"><i class="ph ph-math-operations"></i>NumPy</span>
+                    </div>
+                    <p style="font-size:0.78rem;color:#90a4c8;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">
+                        Web & Visualisasi
+                    </p>
+                    <div>
+                        <span class="tech-badge tech-badge-green"><i class="ph ph-flask"></i>Flask</span>
+                        <span class="tech-badge tech-badge-green"><i class="ph ph-chart-bar"></i>Plotly</span>
+                        <span class="tech-badge tech-badge-green"><i class="ph ph-map-trifold"></i>Folium</span>
+                        <span class="tech-badge tech-badge-green"><i class="ph ph-layout"></i>Bootstrap 5</span>
+                        <span class="tech-badge tech-badge-green"><i class="ph ph-notebook"></i>Jupyter</span>
+                        <span class="tech-badge tech-badge-green"><i class="ph ph-database"></i>BPS Provinsi Aceh</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         BARIS 4: KESIMPULAN & IDENTITAS
+    ══════════════════════════════════════ -->
+    <div class="row gy-4 mb-24 anim-5">
+
+        <!-- Kesimpulan -->
+        <div class="col-lg-8">
+            <div class="card h-100">
+                <div class="card-header bg-grad-kmedoids text-white">
+                    <h5 class="mb-0"><i class="ph ph-trophy me-2"></i>Kesimpulan & Kontribusi Penelitian</h5>
+                </div>
+                <div class="card-body p-20">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-10" style="color:#2E7D32;font-size:0.88rem">
+                                <i class="ph ph-check-circle me-2"></i>Temuan Utama
+                            </h6>
+                            <ul style="font-size:0.85rem;color:#555;line-height:1.9" class="mb-16">
+                                <li>K-Means dan K-Medoids berhasil mengelompokkan 23 kab/kota Aceh ke 3 kategori IPM</li>
+                                <li>K-Means lebih stabil dan efisien secara komputasi pada dataset ini</li>
+                                <li>K-Medoids lebih tahan terhadap outlier/anomali data pengeluaran</li>
+                                <li>Empat indikator mentah cukup membedakan profil pembangunan tiap wilayah</li>
+                                <li>Peta tematik SIG memperjelas pola spasial ketimpangan antar tahun</li>
+                            </ul>
+
+                            <h6 class="fw-bold mb-10" style="color:#1565C0;font-size:0.88rem">
+                                <i class="ph ph-book-bookmark me-2"></i>Kontribusi Akademik
+                            </h6>
+                            <p style="font-size:0.84rem;color:#555;line-height:1.75" class="mb-0">
+                                Memberikan studi komparatif antara metode centroid-based (K-Means) dan
+                                medoid-based (K-Medoids) untuk clustering indikator pembangunan manusia
+                                di tingkat kabupaten/kota, dievaluasi secara kuantitatif dan spasial.
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold mb-10" style="color:#E65100;font-size:0.88rem">
+                                <i class="ph ph-lightbulb me-2"></i>Kontribusi Praktis
+                            </h6>
+                            <p style="font-size:0.84rem;color:#555;line-height:1.75" class="mb-16">
+                                Menghasilkan sistem web pemetaan IPM yang dapat diakses pemerintah daerah,
+                                membantu identifikasi wilayah prioritas pembangunan secara visual dan terukur.
+                            </p>
+
+                            <h6 class="fw-bold mb-10" style="color:#7B1FA2;font-size:0.88rem">
+                                <i class="ph ph-monitor me-2"></i>Kontribusi Teknologi
+                            </h6>
+                            <p style="font-size:0.84rem;color:#555;line-height:1.75" class="mb-0">
+                                Menyediakan pipeline clustering end-to-end — dari Jupyter Notebook hingga
+                                Flask web application — dengan visualisasi interaktif Plotly dan peta SIG
+                                Folium yang terintegrasi dan siap digunakan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Identitas Peneliti -->
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-header bg-grad-blue text-white">
+                    <h5 class="mb-0"><i class="ph ph-user-circle me-2"></i>Identitas Peneliti</h5>
+                </div>
+                <div class="card-body p-20">
+                    <div class="text-center mb-20">
+                        <div style="
+                            width:80px;height:80px;
+                            background:linear-gradient(135deg,#1565C0,#0D47A1);
+                            border-radius:50%;
+                            display:flex;align-items:center;justify-content:center;
+                            margin:0 auto 12px;
+                            font-size:2.2rem;color:white;
+                        ">
+                            <i class="ph ph-user"></i>
+                        </div>
+                        <h5 class="fw-bold mb-2" style="color:#0D1B2A">Zulfajri</h5>
+                        <span style="background:rgba(21,101,192,0.1);color:#1565C0;border:1px solid rgba(21,101,192,0.2);border-radius:10px;padding:3px 12px;font-size:0.8rem;font-weight:600">
+                            200170272
+                        </span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="ilabel">Program Studi</span>
+                        <span class="ivalue">Teknik Informatika</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Fakultas</span>
+                        <span class="ivalue">Fakultas Teknik</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Universitas</span>
+                        <span class="ivalue">Unimal</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Jenis Karya</span>
+                        <span class="ivalue">Skripsi (S1)</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Tahun</span>
+                        <span class="ivalue">2026</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Objek Penelitian</span>
+                        <span class="ivalue">23 Kab/Kota Aceh</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="ilabel">Periode Data</span>
+                        <span class="ivalue">{{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2018–2024' }}</span>
+                    </div>
+
+                    <div style="background:rgba(21,101,192,0.05);border-radius:10px;padding:12px;margin-top:14px;text-align:center">
+                        <p style="font-size:0.75rem;color:#90a4c8;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">
+                            Metode Penelitian
+                        </p>
+                        <div>
+                            <span style="background:rgba(21,101,192,0.1);color:#1565C0;border:1px solid rgba(21,101,192,0.2);border-radius:10px;padding:3px 10px;font-size:0.78rem;font-weight:600;margin:2px;display:inline-block">
+                                K-Means
+                            </span>
+                            <span style="background:rgba(46,125,50,0.1);color:#2E7D32;border:1px solid rgba(46,125,50,0.2);border-radius:10px;padding:3px 10px;font-size:0.78rem;font-weight:600;margin:2px;display:inline-block">
+                                K-Medoids
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ══════════════════════════════════════
+         FOOTER CARD
+    ══════════════════════════════════════ -->
+    <div class="card anim-6" style="background:#f8f9ff;border:1px solid #e8f0fe">
+        <div class="card-body text-center py-24">
+            <h5 class="fw-bold mb-8" style="color:#1565C0">
+                <i class="ph ph-map-trifold me-2"></i>
+                Clustering IPM Provinsi Aceh — K-Means vs K-Medoids
+            </h5>
+            <p style="font-size:0.87rem;color:#6c757d;max-width:680px;margin:0 auto 16px;line-height:1.75">
+                Penelitian ini berhasil mengimplementasikan dan membandingkan metode K-Means dan K-Medoids
+                untuk clustering wilayah berdasarkan IPM, menghasilkan kategori Rendah/Sedang/Tinggi dengan
+                evaluasi Silhouette Coefficient dan Davies-Bouldin Index serta visualisasi peta SIG.
+            </p>
+            <div class="d-flex justify-content-center flex-wrap gap-16">
+                <span style="color:#6c757d;font-size:0.84rem">
+                    <i class="ph ph-database me-1"></i>BPS Provinsi Aceh
+                </span>
+                <span style="color:#6c757d;font-size:0.84rem">
+                    <i class="ph ph-circles-four me-1"></i>K-Means · Scikit-learn
+                </span>
+                <span style="color:#6c757d;font-size:0.84rem">
+                    <i class="ph ph-map-pin me-1"></i>K-Medoids · PAM
+                </span>
+                <span style="color:#6c757d;font-size:0.84rem">
+                    <i class="ph ph-chart-bar me-1"></i>Silhouette · Davies-Bouldin
+                </span>
+                <span style="color:#6c757d;font-size:0.84rem">
+                    <i class="ph ph-flask me-1"></i>Flask · Plotly · Folium
+                </span>
+            </div>
+        </div>
+    </div>
+
+</div><!-- end p-24 -->
+{% endblock %}

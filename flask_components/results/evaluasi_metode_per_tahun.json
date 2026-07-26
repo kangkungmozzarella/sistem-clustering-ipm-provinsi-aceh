@@ -1,0 +1,51 @@
+[
+  {
+    "tahun": 2018,
+    "silhouette_kmeans": 0.32452885027632244,
+    "dbi_kmeans": 0.7134207585632115,
+    "silhouette_kmedoids": 0.20818023329538152,
+    "dbi_kmedoids": 1.081239837257294
+  },
+  {
+    "tahun": 2019,
+    "silhouette_kmeans": 0.3558460358435454,
+    "dbi_kmeans": 0.7133411493679332,
+    "silhouette_kmedoids": 0.22046626850608192,
+    "dbi_kmedoids": 1.0601020993572374
+  },
+  {
+    "tahun": 2020,
+    "silhouette_kmeans": 0.35470353227394724,
+    "dbi_kmeans": 0.7102891578037328,
+    "silhouette_kmedoids": 0.21332256846302222,
+    "dbi_kmedoids": 1.0816600470736664
+  },
+  {
+    "tahun": 2021,
+    "silhouette_kmeans": 0.3549537643609888,
+    "dbi_kmeans": 0.7174790813010818,
+    "silhouette_kmedoids": 0.22111954583597596,
+    "dbi_kmedoids": 1.0870618807927104
+  },
+  {
+    "tahun": 2022,
+    "silhouette_kmeans": 0.35136321063345616,
+    "dbi_kmeans": 0.7020195521331368,
+    "silhouette_kmedoids": 0.2077387149996717,
+    "dbi_kmedoids": 1.0968011152762194
+  },
+  {
+    "tahun": 2023,
+    "silhouette_kmeans": 0.2213040502832399,
+    "dbi_kmeans": 0.8385317629124084,
+    "silhouette_kmedoids": 0.1448707797010556,
+    "dbi_kmedoids": 1.2015289858728968
+  },
+  {
+    "tahun": 2024,
+    "silhouette_kmeans": 0.18069911437060082,
+    "dbi_kmeans": 0.8885256059666276,
+    "silhouette_kmedoids": 0.3845835073267491,
+    "dbi_kmedoids": 0.9087772860295562
+  }
+]
