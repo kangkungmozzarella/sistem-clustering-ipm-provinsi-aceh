@@ -215,12 +215,14 @@ def run_full_pipeline(dataset_path='dataset.csv', geojson_path='aceh_kabkota.geo
     df_sorted['pca_x'], df_sorted['pca_y'] = coords[:, 0], coords[:, 1]
 
     fig_scatter_km = px.scatter(df_sorted, x='pca_x', y='pca_y', color='cluster_kmeans',
+        category_orders={'cluster_kmeans': ['Rendah', 'Sedang', 'Tinggi']},
         hover_data=['bps_nama_kabupaten_kota', 'tahun', 'uhh', 'hls', 'rls', 'pengeluaran_ribu_rp', 'ipm_komposit'],
         title="Hasil Clustering K-Means (PCA 2D)")
     fig_scatter_km.update_layout(width=900, height=600)
     fig_scatter_km.write_html('flask_components/visualizations/scatter_kmeans.html')
 
     fig_scatter_kmed = px.scatter(df_sorted, x='pca_x', y='pca_y', color='cluster_kmedoids',
+        category_orders={'cluster_kmedoids': ['Rendah', 'Sedang', 'Tinggi']},
         hover_data=['bps_nama_kabupaten_kota', 'tahun', 'uhh', 'hls', 'rls', 'pengeluaran_ribu_rp', 'ipm_komposit'],
         title="Hasil Clustering K-Medoids (PCA 2D)")
     fig_scatter_kmed.update_layout(width=900, height=600)

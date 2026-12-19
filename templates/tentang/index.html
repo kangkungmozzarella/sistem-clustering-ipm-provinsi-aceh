@@ -300,7 +300,7 @@
                         {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2011–2025' }}.
                         Empat indikator mentah digunakan sebagai fitur clustering: Usia Harapan Hidup (UHH),
                         Harapan Lama Sekolah (HLS), Rata-rata Lama Sekolah (RLS), dan Pengeluaran per Kapita.
-                        Beberapa baris data pengeluaran tahun 2021 dikoreksi karena anomali pada sumber data resmi.
+                        IPM komposit dihitung dari keempat indikator menggunakan formula resmi BPS.
                     </p>
                 </div>
             </div>
@@ -510,7 +510,7 @@
                         <div class="step-num">2</div>
                         <div class="step-content">
                             <strong>Eksplorasi & Pembersihan Data</strong>
-                            <p>Cek missing values, distribusi IPM, dan koreksi anomali pengeluaran 2021</p>
+                            <p>Cek missing values, distribusi IPM, dan perhitungan IPM komposit dengan formula BPS</p>
                         </div>
                     </div>
                     <div class="step-item">
