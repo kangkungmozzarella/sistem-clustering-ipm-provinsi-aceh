@@ -68,7 +68,7 @@ def _label_clusters(df, col_raw, n_labels):
 
 def _buat_peta_cluster(df_tahun, kolom_cluster, judul, geo):
     lookup = df_tahun.set_index('bps_kode_kabupaten_kota').to_dict('index')
-    m = folium.Map(location=[4.5, 96.7], zoom_start=8, tiles='CartoDB positron')
+    m = folium.Map(location=[4.5, 96.7], zoom_start=8, tiles='OpenStreetMap')
 
     def style_function(feature):
         kode = int(feature['properties']['bps_kode_kabupaten_kota'])
