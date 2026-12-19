@@ -336,7 +336,7 @@
                     </h4>
                     <p class="text-muted mb-0" style="font-size:0.88rem">
                         Dashboard Clustering Wilayah Berdasarkan IPM Provinsi Aceh —
-                        Perbandingan K-Means vs K-Medoids &nbsp;·&nbsp; Data {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2018–2024' }}
+                        Perbandingan K-Means vs K-Medoids &nbsp;·&nbsp; Data {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2011–2025' }}
                     </p>
                 </div>
                 <div class="d-flex gap-8 flex-wrap">
@@ -374,7 +374,7 @@
                         <div class="widget-value">
                             {{ dataset_info.total_rows if dataset_info and dataset_info.total_rows != '-' else '–' }}
                         </div>
-                        <p class="widget-sub">Baris · {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2018–2024' }}</p>
+                        <p class="widget-sub">Baris · {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2011–2025' }}</p>
                     </div>
                     <div class="widget-icon"><i class="ph ph-database"></i></div>
                 </div>
@@ -549,7 +549,7 @@
                 <div class="card-body p-24">
                     <div class="section-header">
                         <h5><i class="ph ph-chart-bar me-2"></i>Distribusi IPM Komposit</h5>
-                        <p>Sebaran skor IPM seluruh kabupaten/kota, {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2018–2024' }}</p>
+                        <p>Sebaran skor IPM seluruh kabupaten/kota, {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2011–2025' }}</p>
                     </div>
                     {% if data_status.files.dataset_info %}
                         <iframe

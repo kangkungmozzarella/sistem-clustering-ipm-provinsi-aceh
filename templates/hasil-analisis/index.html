@@ -393,7 +393,7 @@
                     <i class="ph ph-chart-line-up me-2"></i>Hasil Analisis Lengkap
                 </h4>
                 <p style="font-size:0.87rem;opacity:0.88;margin:0">
-                    Clustering K-Means vs K-Medoids · IPM Provinsi Aceh · {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2018–2024' }}
+                    Clustering K-Means vs K-Medoids · IPM Provinsi Aceh · {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2011–2025' }}
                 </p>
             </div>
             <div>
@@ -1140,7 +1140,7 @@
                     <p style="font-size:0.85rem;margin:0;line-height:1.75;color:#1565C0">
                         Penelitian ini mengelompokkan <strong>{{ dataset_info.jumlah_wilayah if dataset_info and dataset_info.jumlah_wilayah != '-' else '23' }} kabupaten/kota</strong>
                         di Provinsi Aceh berdasarkan Indeks Pembangunan Manusia periode
-                        {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2018–2024' }}
+                        {{ dataset_info.periode if dataset_info and dataset_info.periode != '-' else '2011–2025' }}
                         menggunakan <strong>K-Means</strong> dan <strong>K-Medoids</strong>, dievaluasi dengan
                         <strong>Silhouette Coefficient</strong> dan <strong>Davies-Bouldin Index</strong>, serta
                         divisualisasikan dalam <strong>peta tematik SIG</strong> untuk mendukung pemerataan kebijakan

@@ -1,162 +1,346 @@
 bps_kode_kabupaten_kota,bps_nama_kabupaten_kota,tahun,hls,pengeluaran_ribu_rp,rls,uhh,pengeluaran_dikoreksi,ipm_komposit,sumber_ipm
-1107,Kabupaten Aceh Barat,2018,14.58,9134.0,9.08,67.72,False,70.47,Resmi BPS
-1112,Kabupaten Aceh Barat Daya,2018,13.56,8093.0,8.13,64.65,False,65.67,Resmi BPS
-1108,Kabupaten Aceh Besar,2018,14.7,9192.0,10.14,69.59,False,72.73,Resmi BPS
-1116,Kabupaten Aceh Jaya,2018,13.96,9262.0,8.37,66.88,False,68.83,Resmi BPS
-1103,Kabupaten Aceh Selatan,2018,14.15,7891.0,8.38,64.02,False,65.92,Resmi BPS
-1102,Kabupaten Aceh Singkil,2018,14.29,8506.0,8.05,67.16,False,68.02,Resmi BPS
-1114,Kabupaten Aceh Tamiang,2018,13.57,8032.0,8.7,69.28,False,68.45,Resmi BPS
-1106,Kabupaten Aceh Tengah,2018,14.25,10394.0,9.68,68.62,False,72.64,Resmi BPS
-1104,Kabupaten Aceh Tenggara,2018,13.98,7685.0,9.64,67.77,False,68.67,Resmi BPS
-1105,Kabupaten Aceh Timur,2018,13.01,8252.0,7.85,68.44,False,66.82,Resmi BPS
-1111,Kabupaten Aceh Utara,2018,14.68,7919.0,8.11,68.61,False,68.36,Resmi BPS
-1117,Kabupaten Bener Meriah,2018,13.44,10626.0,9.56,68.99,False,72.14,Resmi BPS
-1110,Kabupaten Bireuen,2018,14.81,8378.0,9.17,70.92,False,71.37,Resmi BPS
-1113,Kabupaten Gayo Lues,2018,13.49,8529.0,7.69,65.12,False,65.88,Resmi BPS
-1115,Kabupaten Nagan Raya,2018,14.11,7936.0,8.26,68.89,False,68.15,Resmi BPS
-1109,Kabupaten Pidie,2018,14.44,9492.0,8.81,66.68,False,69.93,Resmi BPS
-1118,Kabupaten Pidie Jaya,2018,14.53,9967.0,8.86,69.81,False,72.12,Resmi BPS
-1101,Kabupaten Simeulue,2018,13.25,6824.0,9.07,65.0,False,64.74,Resmi BPS
-1171,Kota Banda Aceh,2018,17.26,16234.0,12.6,70.1,False,84.37,Resmi BPS
-1173,Kota Langsa,2018,15.19,11497.0,11.06,69.16,False,76.34,Resmi BPS
-1174,Kota Lhokseumawe,2018,15.18,10863.0,10.89,71.27,False,76.62,Resmi BPS
-1172,Kota Sabang,2018,13.66,10899.0,10.97,70.21,False,74.82,Resmi BPS
-1175,Kota Subulussalam,2018,14.2,7039.0,7.39,63.69,False,63.48,Resmi BPS
-1107,Kabupaten Aceh Barat,2019,14.59,9692.0,9.09,67.93,False,71.22,Resmi BPS
-1112,Kabupaten Aceh Barat Daya,2019,13.57,8491.0,8.35,64.91,False,66.56,Resmi BPS
-1108,Kabupaten Aceh Besar,2019,14.71,9661.0,10.31,69.77,False,73.55,Resmi BPS
-1116,Kabupaten Aceh Jaya,2019,13.97,9682.0,8.66,67.11,False,69.74,Resmi BPS
-1103,Kabupaten Aceh Selatan,2019,14.41,8187.0,8.59,64.27,False,66.9,Resmi BPS
-1102,Kabupaten Aceh Singkil,2019,14.3,8715.0,8.52,67.36,False,68.91,Resmi BPS
-1114,Kabupaten Aceh Tamiang,2019,13.58,8362.0,8.89,69.52,False,69.23,Resmi BPS
-1106,Kabupaten Aceh Tengah,2019,14.26,10782.0,9.69,68.82,False,73.14,Resmi BPS
-1104,Kabupaten Aceh Tenggara,2019,13.99,8067.0,9.65,68.04,False,69.36,Resmi BPS
-1105,Kabupaten Aceh Timur,2019,13.02,8600.0,7.86,68.67,False,67.39,Resmi BPS
-1111,Kabupaten Aceh Utara,2019,14.69,8189.0,8.46,68.79,False,69.22,Resmi BPS
-1117,Kabupaten Bener Meriah,2019,13.45,11124.0,9.78,69.19,False,72.97,Resmi BPS
-1110,Kabupaten Bireuen,2019,14.82,8889.0,9.27,71.16,False,72.27,Resmi BPS
-1113,Kabupaten Gayo Lues,2019,13.73,8845.0,7.91,65.38,False,66.87,Resmi BPS
-1115,Kabupaten Nagan Raya,2019,14.12,8348.0,8.5,69.14,False,69.11,Resmi BPS
-1109,Kabupaten Pidie,2019,14.45,9824.0,8.82,66.89,False,70.41,Resmi BPS
-1118,Kabupaten Pidie Jaya,2019,14.54,10364.0,9.04,70.06,False,72.87,Resmi BPS
-1101,Kabupaten Simeulue,2019,13.51,7210.0,9.08,65.22,False,65.7,Resmi BPS
-1171,Kota Banda Aceh,2019,17.39,16892.0,12.64,71.36,False,85.07,Resmi BPS
-1173,Kota Langsa,2019,15.34,12099.0,11.1,69.37,False,77.16,Resmi BPS
-1174,Kota Lhokseumawe,2019,15.19,11421.0,10.9,71.52,False,77.3,Resmi BPS
-1172,Kota Sabang,2019,13.81,11444.0,11.13,70.45,False,75.77,Resmi BPS
-1175,Kota Subulussalam,2019,14.21,7463.0,7.58,63.94,False,64.46,Resmi BPS
-1107,Kabupaten Aceh Barat,2020,14.6,9516.0,9.37,67.98,False,71.38,Resmi BPS
-1112,Kabupaten Aceh Barat Daya,2020,13.58,8316.0,8.66,65.0,False,66.75,Resmi BPS
-1108,Kabupaten Aceh Besar,2020,14.72,9641.0,10.32,69.78,False,73.56,Resmi BPS
-1116,Kabupaten Aceh Jaya,2020,13.98,9615.0,8.7,67.16,False,69.75,Resmi BPS
-1103,Kabupaten Aceh Selatan,2020,14.42,8089.0,8.87,64.35,False,67.12,Resmi BPS
-1102,Kabupaten Aceh Singkil,2020,14.31,8707.0,8.53,67.39,False,68.94,Resmi BPS
-1114,Kabupaten Aceh Tamiang,2020,13.59,8327.0,8.9,69.58,False,69.24,Resmi BPS
-1106,Kabupaten Aceh Tengah,2020,14.27,10673.0,9.85,68.85,False,73.24,Resmi BPS
-1104,Kabupaten Aceh Tenggara,2020,14.0,8118.666666666667,9.66,68.14,True,69.37,Resmi BPS
-1105,Kabupaten Aceh Timur,2020,13.03,8489.0,8.15,68.72,False,67.63,Resmi BPS
-1111,Kabupaten Aceh Utara,2020,14.7,8122.0,8.63,68.8,False,69.33,Resmi BPS
-1117,Kabupaten Bener Meriah,2020,13.46,11098.0,9.79,69.22,False,72.98,Resmi BPS
-1110,Kabupaten Bireuen,2020,14.83,8857.0,9.28,71.22,False,72.28,Resmi BPS
-1113,Kabupaten Gayo Lues,2020,13.77,8791.0,8.2,65.47,False,67.22,Resmi BPS
-1115,Kabupaten Nagan Raya,2020,14.13,8216.0,8.68,69.22,False,69.18,Resmi BPS
-1109,Kabupaten Pidie,2020,14.46,9816.0,8.99,66.94,False,70.63,Resmi BPS
-1118,Kabupaten Pidie Jaya,2020,14.82,10071.0,9.33,70.14,False,73.2,Resmi BPS
-1101,Kabupaten Simeulue,2020,13.76,7085.0,9.34,65.26,False,66.03,Resmi BPS
-1171,Kota Banda Aceh,2020,17.79,16778.0,12.65,71.45,False,85.41,Resmi BPS
-1173,Kota Langsa,2020,15.35,12057.0,11.11,69.42,False,77.17,Resmi BPS
-1174,Kota Lhokseumawe,2020,15.2,11367.0,10.91,71.6,False,77.31,Resmi BPS
-1172,Kota Sabang,2020,13.95,11273.0,11.14,70.51,False,75.78,Resmi BPS
-1175,Kota Subulussalam,2020,14.61,7317.0,7.84,64.02,False,64.93,Resmi BPS
-1107,Kabupaten Aceh Barat,2021,14.61,9593.0,9.55,67.99,False,71.67,Resmi BPS
-1112,Kabupaten Aceh Barat Daya,2021,13.65,8428.0,8.67,65.06,False,66.99,Resmi BPS
-1108,Kabupaten Aceh Besar,2021,14.73,9644.0,10.33,69.79,False,73.58,Resmi BPS
-1116,Kabupaten Aceh Jaya,2021,13.99,9666.0,8.71,67.19,False,69.84,Resmi BPS
-1103,Kabupaten Aceh Selatan,2021,14.6,8221.0,8.88,64.4,True,67.44,Resmi BPS
-1102,Kabupaten Aceh Singkil,2021,14.32,8776.0,8.68,67.43,False,69.22,Resmi BPS
-1114,Kabupaten Aceh Tamiang,2021,13.76,8367.0,8.91,69.63,False,69.48,Resmi BPS
-1106,Kabupaten Aceh Tengah,2021,14.28,10815.0,9.86,68.86,True,73.37,Resmi BPS
-1104,Kabupaten Aceh Tenggara,2021,14.01,8170.333333333333,9.67,68.22,True,69.44,Resmi BPS
-1105,Kabupaten Aceh Timur,2021,13.04,8577.0,8.21,68.74,False,67.83,Resmi BPS
-1111,Kabupaten Aceh Utara,2021,14.71,8201.0,8.64,68.81,False,69.46,Resmi BPS
-1117,Kabupaten Bener Meriah,2021,13.47,11118.0,10.0,69.26,False,73.27,Resmi BPS
-1110,Kabupaten Bireuen,2021,14.84,8867.0,9.29,71.26,False,72.33,Resmi BPS
-1113,Kabupaten Gayo Lues,2021,13.78,8856.0,8.4,65.53,False,67.56,Resmi BPS
-1115,Kabupaten Nagan Raya,2021,14.14,8292.0,8.69,69.24,False,69.31,Resmi BPS
-1109,Kabupaten Pidie,2021,14.47,10013.5,9.0,66.95,True,70.7,Resmi BPS
-1118,Kabupaten Pidie Jaya,2021,14.97,10386.0,9.34,70.18,True,73.6,Resmi BPS
-1101,Kabupaten Simeulue,2021,13.9,7148.0,9.48,65.28,False,66.41,Resmi BPS
-1171,Kota Banda Aceh,2021,17.8,16891.0,12.83,71.52,False,85.71,Resmi BPS
-1173,Kota Langsa,2021,15.63,12067.0,11.12,69.43,False,77.44,Resmi BPS
-1174,Kota Lhokseumawe,2021,15.21,11534.0,11.11,71.64,True,77.57,Resmi BPS
-1172,Kota Sabang,2021,14.13,11378.0,11.18,70.56,False,76.11,Resmi BPS
-1175,Kota Subulussalam,2021,14.62,7385.0,8.03,64.07,False,65.27,Resmi BPS
-1107,Kabupaten Aceh Barat,2022,14.63,9775.0,9.87,68.19,False,72.34,Resmi BPS
-1112,Kabupaten Aceh Barat Daya,2022,13.66,8651.0,8.68,65.3,False,67.41,Resmi BPS
-1108,Kabupaten Aceh Besar,2022,14.75,9894.0,10.35,69.99,False,74.0,Resmi BPS
-1116,Kabupaten Aceh Jaya,2022,14.01,10041.0,8.72,67.4,False,70.36,Resmi BPS
-1103,Kabupaten Aceh Selatan,2022,14.69,8353.0,8.89,64.64,False,67.87,Resmi BPS
-1102,Kabupaten Aceh Singkil,2022,14.34,8994.0,8.69,67.65,False,69.62,Resmi BPS
-1114,Kabupaten Aceh Tamiang,2022,13.96,8759.0,9.04,69.87,False,70.43,Resmi BPS
-1106,Kabupaten Aceh Tengah,2022,14.61,10957.0,9.87,69.05,False,73.95,Resmi BPS
-1104,Kabupaten Aceh Tenggara,2022,14.26,8222.0,9.92,68.48,False,70.32,Resmi BPS
-1105,Kabupaten Aceh Timur,2022,13.06,9127.0,8.32,68.94,False,68.72,Resmi BPS
-1111,Kabupaten Aceh Utara,2022,14.73,8620.0,8.73,69.01,False,70.22,Resmi BPS
-1117,Kabupaten Bener Meriah,2022,13.71,11421.0,10.01,69.48,False,73.9,Resmi BPS
-1110,Kabupaten Bireuen,2022,14.86,9438.0,9.31,71.48,False,73.16,Resmi BPS
-1113,Kabupaten Gayo Lues,2022,14.08,9094.0,8.41,65.77,False,68.25,Resmi BPS
-1115,Kabupaten Nagan Raya,2022,14.16,8581.0,8.95,69.45,False,70.1,Resmi BPS
-1109,Kabupaten Pidie,2022,14.49,10211.0,9.02,67.15,False,71.2,Resmi BPS
-1118,Kabupaten Pidie Jaya,2022,14.98,10701.0,9.53,70.41,False,74.34,Resmi BPS
-1101,Kabupaten Simeulue,2022,14.08,7371.0,9.73,65.48,False,67.27,Resmi BPS
-1171,Kota Banda Aceh,2022,17.81,17228.0,13.03,71.79,False,86.28,Resmi BPS
-1173,Kota Langsa,2022,15.64,12353.0,11.14,69.63,False,77.82,Resmi BPS
-1174,Kota Lhokseumawe,2022,15.27,11701.0,11.12,71.87,False,78.04,Resmi BPS
-1172,Kota Sabang,2022,14.4,11780.0,11.19,70.79,False,76.85,Resmi BPS
-1175,Kota Subulussalam,2022,14.81,7689.0,8.22,64.3,False,66.2,Resmi BPS
-1107,Kabupaten Aceh Barat,2023,14.64,10085.0,9.98,71.89,False,74.62,Resmi BPS
-1112,Kabupaten Aceh Barat Daya,2023,13.67,9043.0,8.77,70.47,False,70.47,Resmi BPS
-1108,Kabupaten Aceh Besar,2023,14.76,10309.0,10.36,73.11,False,75.98,Resmi BPS
-1116,Kabupaten Aceh Jaya,2023,14.02,10461.0,8.74,70.76,False,72.44,Resmi BPS
-1103,Kabupaten Aceh Selatan,2023,14.7,8712.0,8.91,70.33,False,71.14,Resmi BPS
-1102,Kabupaten Aceh Singkil,2023,14.35,9374.0,8.7,69.85,False,71.14,Resmi BPS
-1114,Kabupaten Aceh Tamiang,2023,14.23,9050.0,9.24,73.63,False,73.02,Resmi BPS
-1106,Kabupaten Aceh Tengah,2023,14.85,11323.0,9.89,72.93,False,76.45,Resmi BPS
-1104,Kabupaten Aceh Tenggara,2023,14.27,8566.0,10.09,72.62,False,72.93,Resmi BPS
-1105,Kabupaten Aceh Timur,2023,13.07,9436.0,8.47,72.13,False,70.73,Resmi BPS
-1111,Kabupaten Aceh Utara,2023,14.74,8970.0,8.85,72.63,False,72.5,Resmi BPS
-1117,Kabupaten Bener Meriah,2023,13.72,11855.0,10.12,72.85,False,76.06,Resmi BPS
-1110,Kabupaten Bireuen,2023,14.87,9758.0,9.32,73.66,False,74.56,Resmi BPS
-1113,Kabupaten Gayo Lues,2023,14.34,9407.0,8.42,69.8,False,70.82,Resmi BPS
-1115,Kabupaten Nagan Raya,2023,14.17,9062.0,8.96,72.53,False,72.15,Resmi BPS
-1109,Kabupaten Pidie,2023,14.5,10584.0,9.03,69.88,False,72.95,Resmi BPS
-1118,Kabupaten Pidie Jaya,2023,14.99,11005.0,9.58,73.16,False,76.04,Resmi BPS
-1101,Kabupaten Simeulue,2023,14.28,7686.0,9.81,69.57,False,69.98,Resmi BPS
-1171,Kota Banda Aceh,2023,17.93,17521.0,13.04,75.02,False,88.32,Resmi BPS
-1173,Kota Langsa,2023,15.7,12678.0,11.27,73.98,False,80.5,Resmi BPS
-1174,Kota Lhokseumawe,2023,15.54,12125.0,11.27,74.76,False,80.26,Resmi BPS
-1172,Kota Sabang,2023,14.68,12137.0,11.2,73.34,False,78.7,Resmi BPS
-1175,Kota Subulussalam,2023,15.06,8065.0,8.32,69.68,False,69.66,Resmi BPS
-1107,Kabupaten Aceh Barat,2024,14.93,10548.0,9.99,72.03,False,75.45139041910699,Dihitung (formula tervalidasi)
-1112,Kabupaten Aceh Barat Daya,2024,13.69,9559.0,8.78,70.63,False,71.16481581674283,Dihitung (formula tervalidasi)
-1108,Kabupaten Aceh Besar,2024,14.77,10810.0,10.37,73.24,False,76.57430240681214,Dihitung (formula tervalidasi)
-1116,Kabupaten Aceh Jaya,2024,14.06,11007.0,9.02,70.89,False,73.39863647360487,Dihitung (formula tervalidasi)
-1103,Kabupaten Aceh Selatan,2024,14.71,9190.0,8.92,70.49,False,71.81905705832791,Dihitung (formula tervalidasi)
-1102,Kabupaten Aceh Singkil,2024,14.36,9862.0,8.72,69.96,False,71.7564209107889,Dihitung (formula tervalidasi)
-1114,Kabupaten Aceh Tamiang,2024,14.51,9529.0,9.3,73.79,False,73.99610790937518,Dihitung (formula tervalidasi)
-1106,Kabupaten Aceh Tengah,2024,15.03,11805.0,10.03,73.04,False,77.27214297508323,Dihitung (formula tervalidasi)
-1104,Kabupaten Aceh Tenggara,2024,14.47,8876.0,10.1,72.75,False,73.59232916605309,Dihitung (formula tervalidasi)
-1105,Kabupaten Aceh Timur,2024,13.08,9889.0,8.48,72.24,False,71.29331773240445,Dihitung (formula tervalidasi)
-1111,Kabupaten Aceh Utara,2024,14.75,9374.0,9.11,72.75,False,73.34823902934512,Dihitung (formula tervalidasi)
-1117,Kabupaten Bener Meriah,2024,13.73,12360.0,10.13,73.0,False,76.58401800243746,Dihitung (formula tervalidasi)
-1110,Kabupaten Bireuen,2024,14.88,10150.0,9.59,73.82,False,75.38667900329803,Dihitung (formula tervalidasi)
-1113,Kabupaten Gayo Lues,2024,14.59,9967.0,8.44,69.92,False,71.74569426900112,Dihitung (formula tervalidasi)
-1115,Kabupaten Nagan Raya,2024,14.18,9523.0,9.25,72.67,False,73.09807657194978,Dihitung (formula tervalidasi)
-1109,Kabupaten Pidie,2024,14.52,11187.0,9.04,69.99,False,73.59906703782477,Dihitung (formula tervalidasi)
-1118,Kabupaten Pidie Jaya,2024,15.01,11274.0,9.59,73.31,False,76.39485426831006,Dihitung (formula tervalidasi)
-1101,Kabupaten Simeulue,2024,14.53,8106.0,9.89,69.69,False,70.95213139289831,Dihitung (formula tervalidasi)
-1171,Kota Banda Aceh,2024,17.94,18100.0,13.1,75.25,False,88.85384722323508,Dihitung (formula tervalidasi)
-1173,Kota Langsa,2024,15.71,13133.0,11.28,74.11,False,80.95935020554543,Dihitung (formula tervalidasi)
-1174,Kota Lhokseumawe,2024,15.55,12694.0,11.31,74.93,False,80.89090017187735,Dihitung (formula tervalidasi)
-1172,Kota Sabang,2024,14.97,12625.0,11.22,73.52,False,79.49912369690585,Dihitung (formula tervalidasi)
-1175,Kota Subulussalam,2024,15.31,8491.0,8.43,69.8,False,70.63837904114968,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2011,14.27,7632,7.71,67.21,False,66.47,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2011,12.94,6655,7.49,63.55,False,61.75,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2011,13.91,8246,9.44,69.38,False,69.94,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2011,12.51,8596,7.34,66.35,False,65.16,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2011,12.51,6890,7.53,63.03,False,61.52,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2011,12.84,7123,6.86,66.76,False,63.14,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2011,12.34,7455,7.64,68.61,False,64.89,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2011,13.49,9330,9.13,68.27,False,70.0,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2011,12.66,6731,8.45,66.93,False,64.26,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2011,11.61,6897,7.09,67.97,False,62.35,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2011,13.69,6465,7.39,68.36,False,64.22,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2011,12.69,9289,8.22,68.56,False,68.24,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2011,13.83,6822,8.45,70.3,False,67.03,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2011,12.77,7635,6.24,64.31,False,61.92,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2011,13.2,6834,7.32,68.24,False,64.24,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2011,13.07,9076,7.96,66.2,False,66.95,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2011,13.7,8935,7.9,69.05,False,68.69,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2011,12.66,5781,8.26,64.15,False,61.04,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2011,16.06,13846,12.0,70.74,False,80.87,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2011,13.61,9713,10.38,68.7,False,72.15,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2011,14.23,8900,10.08,70.57,False,72.35,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2011,11.91,9254,10.12,69.54,False,70.14,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2011,12.89,6230,6.41,62.66,False,59.34,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2012,14.29,7688,7.77,67.25,False,66.65,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2012,12.98,6828,7.53,63.63,False,62.15,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2012,13.91,8344,9.45,69.41,False,70.1,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2012,13.3,8679,7.64,66.39,False,66.43,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2012,12.57,6913,7.56,63.12,False,61.69,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2012,13.49,7165,7.16,66.85,False,64.23,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2012,12.57,7478,7.66,68.65,False,65.2,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2012,13.55,9365,9.19,68.3,False,70.18,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2012,13.18,6788,8.57,66.96,False,64.99,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2012,11.69,7178,7.13,68.02,False,62.94,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2012,13.77,6562,7.69,68.4,False,64.82,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2012,12.78,9580,8.63,68.58,False,69.14,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2012,14.03,6996,8.5,70.32,False,67.57,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2012,12.89,7646,6.88,64.38,False,62.86,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2012,13.27,6902,7.73,68.26,False,64.91,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2012,13.21,9121,8.08,66.25,False,67.3,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2012,13.76,9027,7.93,69.07,False,68.9,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2012,12.67,5824,8.34,64.22,False,61.25,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2012,16.16,14205,12.07,70.76,False,81.31,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2012,13.93,9925,10.43,68.75,False,72.76,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2012,14.91,9303,10.16,70.59,False,73.56,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2012,12.07,9692,10.16,69.54,False,70.83,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2012,13.03,6275,6.53,62.83,False,59.77,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2013,14.32,7744,7.83,67.3,False,66.85,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2013,13.02,6966,7.69,63.69,False,62.61,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2013,14.21,8497,9.46,69.44,False,70.6,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2013,13.69,8691,7.7,66.45,False,66.92,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2013,13.01,6989,7.59,63.16,False,62.27,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2013,13.85,7208,7.33,66.91,False,64.87,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2013,12.79,7554,7.69,68.66,False,65.57,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2013,13.76,9400,9.25,68.35,False,70.51,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2013,13.54,6899,8.58,67.03,False,65.55,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2013,11.76,7219,7.28,68.05,False,63.27,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2013,13.89,6714,7.83,68.41,False,65.36,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2013,12.93,9645,8.93,68.62,False,69.74,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2013,14.22,7232,8.58,70.34,False,68.23,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2013,13.01,7709,7.0,64.42,False,63.22,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2013,13.34,7019,7.78,68.28,False,65.23,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2013,13.36,9167,8.15,66.27,False,67.59,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2013,13.92,9173,7.95,69.11,False,69.27,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2013,12.67,5920,8.55,64.23,False,61.67,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2013,16.26,14629,12.19,70.79,False,81.84,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2013,14.25,10198,10.47,68.78,False,73.4,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2013,14.92,9580,10.37,70.61,False,74.13,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2013,12.23,9718,10.21,69.54,False,71.07,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2013,13.16,6320,6.65,62.86,False,60.12,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2014,14.35,7771,8.17,67.33,False,67.31,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2014,13.11,7059,7.89,63.72,False,63.08,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2014,14.35,8622,9.61,69.46,False,71.07,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2014,13.81,8721,7.88,66.48,False,67.3,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2014,13.05,7003,7.6,63.18,False,62.35,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2014,14.05,7221,7.48,66.94,False,65.27,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2014,13.27,7569,7.71,68.67,False,66.09,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2014,14.11,9435,9.31,68.38,False,70.96,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2014,13.59,6949,8.77,67.07,False,65.9,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2014,11.83,7288,7.38,68.06,False,63.57,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2014,13.99,6838,8.06,68.42,False,65.93,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2014,13.02,9721,9.0,68.64,False,70.0,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2014,14.25,7319,8.85,70.35,False,68.7,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2014,13.03,7742,7.04,64.44,False,63.35,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2014,13.42,7084,7.93,68.29,False,65.59,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2014,13.5,9182,8.25,66.28,False,67.86,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2014,14.03,9260,8.3,69.13,False,69.89,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2014,12.75,5956,8.89,64.24,False,62.18,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2014,16.36,14766,12.37,70.8,False,82.22,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2014,14.58,10284,10.48,68.79,False,73.8,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2014,15.11,9678,10.39,70.62,False,74.44,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2014,12.39,9823,10.35,69.54,False,71.5,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2014,13.3,6326,6.77,62.87,False,60.4,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2015,14.55,8135,8.47,67.49,False,68.41,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2015,13.2,7303,7.9,64.2,False,63.77,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2015,14.47,8775,9.91,69.47,False,71.7,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2015,13.93,8749,7.89,66.63,False,67.53,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2015,13.24,7224,7.79,63.61,False,63.28,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2015,14.26,7602,7.5,66.97,False,66.06,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2015,13.54,7750,7.95,68.99,False,67.04,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2015,14.21,9473,9.65,68.44,False,71.51,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2015,13.62,7001,9.32,67.4,False,66.77,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2015,12.23,7623,7.4,68.2,False,64.55,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2015,14.1,7327,8.07,68.48,False,66.85,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2015,13.04,9760,9.42,68.79,False,70.62,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2015,14.41,7622,9.14,70.64,False,69.77,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2015,13.13,7780,7.06,64.77,False,63.67,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2015,14.04,7141,8.22,68.59,False,66.72,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2015,13.61,9233,8.74,66.46,False,68.68,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2015,14.14,9398,8.45,69.49,False,70.5,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2015,12.83,6328,8.9,64.66,False,63.16,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2015,17.01,15362,12.38,70.89,False,83.25,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2015,15.16,10605,10.49,68.94,False,74.74,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2015,15.14,10093,10.41,70.96,False,75.11,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2015,12.98,10041,10.37,69.93,False,72.51,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2015,13.73,6504,6.78,63.27,False,61.31,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2016,14.56,8559,8.7,67.56,False,69.26,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2016,13.54,7567,7.93,64.35,False,64.57,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2016,14.48,8788,9.92,69.49,False,71.75,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2016,13.94,8796,7.95,66.7,False,67.7,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2016,13.53,7397,8.02,63.75,False,64.13,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2016,14.27,8068,7.69,67.02,False,66.96,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2016,13.55,7766,8.21,69.08,False,67.41,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2016,14.23,9920,9.66,68.48,False,72.04,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2016,13.96,7212,9.33,67.51,False,67.48,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2016,12.55,7825,7.6,68.26,False,65.42,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2016,14.11,7520,8.09,68.51,False,67.19,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2016,13.42,10140,9.43,68.85,False,71.42,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2016,14.42,7885,9.15,70.72,False,70.21,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2016,13.27,8048,7.1,64.88,False,64.26,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2016,14.09,7460,8.24,68.67,False,67.32,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2016,13.93,9273,8.75,66.52,False,69.06,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2016,14.51,9590,8.46,69.59,False,71.13,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2016,13.07,6542,8.91,64.78,False,63.82,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2016,17.03,15737,12.57,70.92,False,83.73,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2016,15.17,11015,10.71,69.0,False,75.41,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2016,15.16,10549,10.53,71.05,False,75.78,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2016,13.17,10507,10.51,70.01,False,73.36,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2016,14.18,6669,6.88,63.42,False,62.18,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2017,14.57,8989,9.04,67.62,False,70.2,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2017,13.55,7723,8.12,64.51,False,65.09,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2017,14.49,8965,9.93,69.52,False,72.0,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2017,13.95,8322,8.13,66.77,False,67.37,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2017,13.8,7567,8.33,63.89,False,65.03,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2017,14.28,8230,7.84,67.07,False,67.37,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2017,13.56,7931,8.47,69.16,False,67.99,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2017,14.24,10021,9.67,68.53,False,72.19,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2017,13.97,7359,9.63,67.62,False,68.09,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2017,13.0,7961,7.8,68.33,False,66.32,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2017,14.42,7632,8.1,68.54,False,67.67,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2017,13.43,10428,9.55,68.9,False,71.89,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2017,14.8,8237,9.16,70.8,False,71.11,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2017,13.28,8322,7.39,64.98,False,65.01,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2017,14.1,7732,8.25,68.76,False,67.78,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2017,14.25,9377,8.76,66.58,False,69.52,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2017,14.52,9691,8.84,69.68,False,71.73,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2017,13.23,6677,9.06,64.9,False,64.41,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2017,17.1,15917,12.59,70.96,False,83.95,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2017,15.18,11261,10.9,69.06,False,75.89,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2017,15.17,10673,10.88,71.14,False,76.34,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2017,13.58,10610,10.7,70.09,False,74.1,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2017,14.19,6887,7.12,63.56,False,62.88,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2018,14.58,9134,9.08,67.72,False,70.47,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2018,13.56,8093,8.13,64.65,False,65.67,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2018,14.7,9192,10.14,69.59,False,72.73,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2018,13.96,9262,8.37,66.88,False,68.83,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2018,14.15,7891,8.38,64.02,False,65.92,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2018,14.29,8506,8.05,67.16,False,68.02,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2018,13.57,8032,8.7,69.28,False,68.45,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2018,14.25,10394,9.68,68.62,False,72.64,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2018,13.98,7685,9.64,67.77,False,68.67,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2018,13.01,8252,7.85,68.44,False,66.82,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2018,14.68,7919,8.11,68.61,False,68.36,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2018,13.44,10626,9.56,68.99,False,72.14,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2018,14.81,8378,9.17,70.92,False,71.37,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2018,13.49,8529,7.69,65.12,False,65.88,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2018,14.11,7936,8.26,68.89,False,68.15,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2018,14.44,9492,8.81,66.68,False,69.93,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2018,14.53,9967,8.86,69.81,False,72.12,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2018,13.25,6824,9.07,65.0,False,64.74,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2018,17.26,16234,12.6,71.1,False,84.37,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2018,15.19,11497,11.06,69.16,False,76.34,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2018,15.18,10863,10.89,71.27,False,76.62,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2018,13.66,10899,10.97,70.21,False,74.82,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2018,14.2,7039,7.39,63.69,False,63.48,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2019,14.59,9692,9.09,67.93,False,71.22,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2019,13.57,8491,8.35,64.91,False,66.56,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2019,14.71,9661,10.31,69.77,False,73.55,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2019,13.97,9682,8.66,67.11,False,69.74,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2019,14.41,8187,8.59,64.27,False,66.9,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2019,14.3,8715,8.52,67.36,False,68.91,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2019,13.58,8362,8.89,69.52,False,69.23,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2019,14.26,10782,9.69,68.82,False,73.14,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2019,13.99,8067,9.65,68.04,False,69.36,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2019,13.02,8600,7.86,68.67,False,67.39,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2019,14.69,8189,8.46,68.79,False,69.22,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2019,13.45,11124,9.78,69.19,False,72.97,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2019,14.82,8889,9.27,71.16,False,72.27,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2019,13.73,8845,7.91,65.38,False,66.87,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2019,14.12,8348,8.5,69.14,False,69.11,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2019,14.45,9824,8.82,66.89,False,70.41,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2019,14.54,10364,9.04,70.06,False,72.87,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2019,13.51,7210,9.08,65.22,False,65.7,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2019,17.39,16892,12.64,71.36,False,85.07,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2019,15.34,12099,11.1,69.37,False,77.16,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2019,15.19,11421,10.9,71.52,False,77.3,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2019,13.81,11444,11.13,70.45,False,75.77,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2019,14.21,7463,7.58,63.94,False,64.46,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2020,14.6,9516,9.37,71.56,False,73.11,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2020,13.58,8316,8.66,69.98,False,69.12,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2020,14.72,9641,10.32,72.78,False,75.0,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2020,13.98,9615,8.7,70.39,False,71.3,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2020,14.42,8089,8.87,69.85,False,69.79,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2020,14.31,8707,8.53,69.45,False,69.92,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2020,13.59,8327,8.9,73.17,False,70.87,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2020,14.27,10673,9.85,72.61,False,75.07,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2020,14.0,8020,9.66,72.08,False,71.21,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2020,13.03,8489,8.15,71.78,False,69.02,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2020,14.7,8122,8.63,72.3,False,70.95,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2020,13.46,11098,9.79,72.44,False,74.54,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2020,14.83,8857,9.28,73.26,False,73.22,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2020,13.77,8791,8.2,69.32,False,69.06,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2020,14.13,8216,8.68,72.17,False,70.54,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2020,14.46,9816,8.99,69.55,False,71.92,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2020,14.82,10071,9.33,72.74,False,74.44,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2020,13.76,7085,9.34,69.22,False,67.9,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2020,17.79,16778,12.65,74.49,False,87.06,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2020,15.35,12057,11.11,73.64,False,79.3,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2020,15.2,11367,10.91,74.34,False,78.65,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2020,13.95,11273,11.14,72.91,False,76.96,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2020,14.61,7317,7.84,69.22,False,67.39,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2021,14.61,9593,9.55,71.57,False,73.41,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2021,13.65,8428,8.67,70.04,False,69.37,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2021,14.73,9644,10.33,72.79,False,75.03,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2021,13.99,9666,8.71,70.41,False,71.39,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2021,14.6,8180,8.88,69.91,False,70.12,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2021,14.32,8776,8.68,69.49,False,70.21,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2021,13.76,8367,8.91,73.22,False,71.12,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2021,14.28,10780,9.86,72.62,False,75.2,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2021,14.01,8030,9.67,72.16,False,71.28,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2021,13.04,8577,8.21,71.8,False,69.22,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2021,14.71,8201,8.64,72.3,False,71.08,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2021,13.47,11118,10.0,72.48,False,74.84,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2021,14.84,8867,9.29,73.3,False,73.27,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2021,13.78,8856,8.4,69.39,False,69.42,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2021,14.14,8292,8.69,72.19,False,70.67,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2021,14.47,9860,9.0,69.56,False,71.99,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2021,14.97,10290,9.34,72.77,False,74.84,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2021,13.9,7148,9.48,69.24,False,68.29,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2021,17.8,16891,12.83,74.55,False,87.36,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2021,15.63,12067,11.12,73.65,False,79.58,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2021,15.21,11390,11.11,74.38,False,78.92,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2021,14.13,11378,11.18,72.95,False,77.29,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2021,14.62,7385,8.03,69.28,False,67.75,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2022,14.63,9775,9.87,71.76,False,74.09,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2022,13.66,8651,8.68,70.28,False,69.79,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2022,14.75,9894,10.35,72.97,False,75.44,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2022,14.01,10041,8.72,70.62,False,71.92,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2022,14.69,8353,8.89,70.15,False,70.56,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2022,14.34,8994,8.69,69.72,False,70.61,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2022,13.96,8759,9.04,73.46,False,72.08,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2022,14.61,10957,9.87,72.81,False,75.79,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2022,14.26,8222,9.92,72.43,False,72.18,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2022,13.06,9127,8.32,72.0,False,70.13,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2022,14.73,8620,8.73,72.5,False,71.85,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2022,13.71,11421,10.01,72.69,False,75.46,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2022,14.86,9438,9.31,73.5,False,74.1,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2022,14.08,9094,8.41,69.64,False,70.12,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2022,14.16,8581,8.95,72.39,False,71.46,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2022,14.49,10211,9.02,69.75,False,72.49,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2022,14.98,10701,9.53,72.98,False,75.59,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2022,14.08,7371,9.73,69.44,False,69.17,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2022,17.81,17228,13.03,74.8,False,87.92,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2022,15.64,12353,11.14,73.84,False,79.96,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2022,15.27,11701,11.12,74.59,False,79.38,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2022,14.4,11780,11.19,73.17,False,78.03,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2022,14.81,7689,8.22,69.55,False,68.72,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2023,14.64,10085,9.98,71.89,False,74.62,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2023,13.67,9043,8.77,70.47,False,70.47,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2023,14.76,10309,10.36,73.11,False,75.98,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2023,14.02,10461,8.74,70.76,False,72.44,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2023,14.7,8712,8.91,70.33,False,71.14,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2023,14.35,9374,8.7,69.85,False,71.14,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2023,14.23,9050,9.24,73.63,False,73.02,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2023,14.85,11323,9.89,72.93,False,76.45,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2023,14.27,8566,10.09,72.62,False,72.93,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2023,13.07,9436,8.47,72.13,False,70.73,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2023,14.74,8970,8.85,72.63,False,72.5,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2023,13.72,11855,10.12,72.85,False,76.06,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2023,14.87,9758,9.32,73.66,False,74.56,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2023,14.34,9407,8.42,69.8,False,70.82,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2023,14.17,9062,8.96,72.53,False,72.15,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2023,14.5,10584,9.03,69.88,False,72.95,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2023,14.99,11005,9.58,73.16,False,76.04,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2023,14.28,7686,9.81,69.57,False,69.98,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2023,17.93,17521,13.04,75.02,False,88.32,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2023,15.7,12678,11.27,73.98,False,80.5,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2023,15.54,12125,11.27,74.76,False,80.26,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2023,14.68,12137,11.2,73.34,False,78.7,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2023,15.06,8065,8.32,69.68,False,69.66,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2024,14.93,10548,9.99,72.03,False,75.45,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2024,13.69,9559,8.78,70.63,False,71.16,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2024,14.77,10810,10.37,73.24,False,76.57,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2024,14.06,11007,9.02,70.89,False,73.4,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2024,14.71,9190,8.92,70.49,False,71.82,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2024,14.36,9862,8.72,69.96,False,71.76,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2024,14.51,9529,9.3,73.79,False,74.0,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2024,15.03,11805,10.03,73.04,False,77.27,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2024,14.47,8876,10.1,72.75,False,73.59,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2024,13.08,9889,8.48,72.24,False,71.29,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2024,14.75,9374,9.11,72.75,False,73.35,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2024,13.73,12360,10.13,73.0,False,76.58,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2024,14.88,10150,9.59,73.82,False,75.39,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2024,14.59,9967,8.44,69.92,False,71.75,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2024,14.18,9523,9.25,72.67,False,73.1,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2024,14.52,11187,9.04,69.99,False,73.6,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2024,15.01,11274,9.59,73.31,False,76.39,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2024,14.53,8106,9.89,69.69,False,70.95,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2024,17.94,18100,13.1,75.25,False,88.85,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2024,15.71,13133,11.28,74.11,False,80.96,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2024,15.55,12694,11.31,74.93,False,80.89,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2024,14.97,12625,11.22,73.52,False,79.5,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2024,15.31,8491,8.43,69.8,False,70.64,Dihitung (formula tervalidasi)
+1107,Kabupaten Aceh Barat,2025,14.94,10937,10.27,72.31,False,76.3,Dihitung (formula tervalidasi)
+1112,Kabupaten Aceh Barat Daya,2025,13.7,9922,9.11,70.95,False,72.1,Dihitung (formula tervalidasi)
+1108,Kabupaten Aceh Besar,2025,14.92,11072,10.69,73.51,False,77.46,Dihitung (formula tervalidasi)
+1116,Kabupaten Aceh Jaya,2025,14.07,11324,9.34,71.15,False,74.2,Dihitung (formula tervalidasi)
+1103,Kabupaten Aceh Selatan,2025,14.72,9573,9.25,70.81,False,72.79,Dihitung (formula tervalidasi)
+1102,Kabupaten Aceh Singkil,2025,14.37,10227,9.05,70.15,False,72.62,Dihitung (formula tervalidasi)
+1114,Kabupaten Aceh Tamiang,2025,14.52,9959,9.42,74.12,False,74.78,Dihitung (formula tervalidasi)
+1106,Kabupaten Aceh Tengah,2025,15.04,12175,10.35,73.29,False,78.09,Dihitung (formula tervalidasi)
+1104,Kabupaten Aceh Tenggara,2025,14.52,9097,10.39,73.01,False,74.36,Dihitung (formula tervalidasi)
+1105,Kabupaten Aceh Timur,2025,13.09,10284,8.8,72.45,False,72.2,Dihitung (formula tervalidasi)
+1111,Kabupaten Aceh Utara,2025,14.76,9813,9.38,73.01,False,74.29,Dihitung (formula tervalidasi)
+1117,Kabupaten Bener Meriah,2025,13.93,12657,10.41,73.27,False,77.48,Dihitung (formula tervalidasi)
+1110,Kabupaten Bireuen,2025,14.98,10418,9.92,74.13,False,76.29,Dihitung (formula tervalidasi)
+1113,Kabupaten Gayo Lues,2025,14.73,10237,8.75,70.12,False,72.61,Dihitung (formula tervalidasi)
+1115,Kabupaten Nagan Raya,2025,14.19,9759,9.57,72.95,False,73.87,Dihitung (formula tervalidasi)
+1109,Kabupaten Pidie,2025,14.53,11607,9.37,70.19,False,74.46,Dihitung (formula tervalidasi)
+1118,Kabupaten Pidie Jaya,2025,15.02,11543,9.8,73.62,False,77.04,Dihitung (formula tervalidasi)
+1101,Kabupaten Simeulue,2025,14.59,8555,10.09,69.92,False,71.94,Dihitung (formula tervalidasi)
+1171,Kota Banda Aceh,2025,17.95,18356,13.37,75.74,False,89.55,Dihitung (formula tervalidasi)
+1173,Kota Langsa,2025,15.72,13510,11.6,74.41,False,81.77,Dihitung (formula tervalidasi)
+1174,Kota Lhokseumawe,2025,15.56,13071,11.64,75.29,False,81.75,Dihitung (formula tervalidasi)
+1172,Kota Sabang,2025,14.98,13040,11.23,73.88,False,80.04,Dihitung (formula tervalidasi)
+1175,Kota Subulussalam,2025,15.32,8910,8.75,70.01,False,71.63,Dihitung (formula tervalidasi)

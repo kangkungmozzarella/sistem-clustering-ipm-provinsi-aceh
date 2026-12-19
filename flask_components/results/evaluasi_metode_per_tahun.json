@@ -1,51 +1,107 @@
 [
   {
+    "tahun": 2011,
+    "silhouette_kmeans": 0.33205684829463344,
+    "dbi_kmeans": 0.6928524435396187,
+    "silhouette_kmedoids": 0.3169787810027003,
+    "dbi_kmedoids": 0.7956402508137806
+  },
+  {
+    "tahun": 2012,
+    "silhouette_kmeans": 0.3165937920605379,
+    "dbi_kmeans": 0.7682461184616818,
+    "silhouette_kmedoids": 0.24190340310544362,
+    "dbi_kmedoids": 1.0940771115190775
+  },
+  {
+    "tahun": 2013,
+    "silhouette_kmeans": 0.3173565172508886,
+    "dbi_kmeans": 0.767706294615001,
+    "silhouette_kmedoids": 0.22055888828688136,
+    "dbi_kmedoids": 1.177166759811757
+  },
+  {
+    "tahun": 2014,
+    "silhouette_kmeans": 0.32989600804133346,
+    "dbi_kmeans": 0.7652399795888751,
+    "silhouette_kmedoids": 0.21942174298957817,
+    "dbi_kmedoids": 1.150292093325348
+  },
+  {
+    "tahun": 2015,
+    "silhouette_kmeans": 0.3314290979490342,
+    "dbi_kmeans": 0.7423651078403263,
+    "silhouette_kmedoids": 0.33517869954255713,
+    "dbi_kmedoids": 0.9158886380621597
+  },
+  {
+    "tahun": 2016,
+    "silhouette_kmeans": 0.345818670800353,
+    "dbi_kmeans": 0.7197372701094689,
+    "silhouette_kmedoids": 0.30675011720011225,
+    "dbi_kmedoids": 0.9708644312609912
+  },
+  {
+    "tahun": 2017,
+    "silhouette_kmeans": 0.34995593189091717,
+    "dbi_kmeans": 0.7035108481229121,
+    "silhouette_kmedoids": 0.2957134778912295,
+    "dbi_kmedoids": 0.9693170384108803
+  },
+  {
     "tahun": 2018,
-    "silhouette_kmeans": 0.32452885027632244,
-    "dbi_kmeans": 0.7134207585632115,
-    "silhouette_kmedoids": 0.20818023329538152,
-    "dbi_kmedoids": 1.081239837257294
+    "silhouette_kmeans": 0.31422865793647414,
+    "dbi_kmeans": 0.7565592053756148,
+    "silhouette_kmedoids": 0.3027050408793579,
+    "dbi_kmedoids": 0.9066992596196282
   },
   {
     "tahun": 2019,
-    "silhouette_kmeans": 0.3558460358435454,
-    "dbi_kmeans": 0.7133411493679332,
-    "silhouette_kmedoids": 0.22046626850608192,
-    "dbi_kmedoids": 1.0601020993572374
+    "silhouette_kmeans": 0.2383846800116779,
+    "dbi_kmeans": 0.9687153192465828,
+    "silhouette_kmedoids": 0.2871537372855156,
+    "dbi_kmedoids": 0.9279994856194724
   },
   {
     "tahun": 2020,
-    "silhouette_kmeans": 0.35470353227394724,
-    "dbi_kmeans": 0.7102891578037328,
-    "silhouette_kmedoids": 0.21332256846302222,
-    "dbi_kmedoids": 1.0816600470736664
+    "silhouette_kmeans": 0.11090915388442556,
+    "dbi_kmeans": 1.0338395027272507,
+    "silhouette_kmedoids": 0.3644173018107492,
+    "dbi_kmedoids": 0.9730636301420623
   },
   {
     "tahun": 2021,
-    "silhouette_kmeans": 0.3549537643609888,
-    "dbi_kmeans": 0.7174790813010818,
-    "silhouette_kmedoids": 0.22111954583597596,
-    "dbi_kmedoids": 1.0870618807927104
+    "silhouette_kmeans": 0.11892435235697275,
+    "dbi_kmeans": 0.7065940502155049,
+    "silhouette_kmedoids": 0.34995050292531,
+    "dbi_kmedoids": 0.9793592857726547
   },
   {
     "tahun": 2022,
-    "silhouette_kmeans": 0.35136321063345616,
-    "dbi_kmeans": 0.7020195521331368,
-    "silhouette_kmedoids": 0.2077387149996717,
-    "dbi_kmedoids": 1.0968011152762194
+    "silhouette_kmeans": 0.5422181333273504,
+    "dbi_kmeans": 0.7490959832218217,
+    "silhouette_kmedoids": 0.35531166348354914,
+    "dbi_kmedoids": 0.9625784500990864
   },
   {
     "tahun": 2023,
-    "silhouette_kmeans": 0.2213040502832399,
-    "dbi_kmeans": 0.8385317629124084,
-    "silhouette_kmedoids": 0.1448707797010556,
-    "dbi_kmedoids": 1.2015289858728968
+    "silhouette_kmeans": 0.5297468940485196,
+    "dbi_kmeans": 0.7558120582279283,
+    "silhouette_kmedoids": 0.29365776490130047,
+    "dbi_kmedoids": 1.0319924512389635
   },
   {
     "tahun": 2024,
-    "silhouette_kmeans": 0.18069911437060082,
-    "dbi_kmeans": 0.8885256059666276,
-    "silhouette_kmedoids": 0.3845835073267491,
-    "dbi_kmedoids": 0.9087772860295562
+    "silhouette_kmeans": 0.5297165736231304,
+    "dbi_kmeans": 0.7546077374526563,
+    "silhouette_kmedoids": 0.2645154618489495,
+    "dbi_kmedoids": 1.0763632168440767
+  },
+  {
+    "tahun": 2025,
+    "silhouette_kmeans": 0.523130335660361,
+    "dbi_kmeans": 0.7576724682943382,
+    "silhouette_kmedoids": 0.18568002667019848,
+    "dbi_kmedoids": 1.1412530220482462
   }
 ]

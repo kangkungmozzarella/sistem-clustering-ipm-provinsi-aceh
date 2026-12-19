@@ -1,51 +1,51 @@
 [
   {
     "k":2,
-    "silhouette_kmeans":0.4530178947,
-    "dbi_kmeans":0.9227340215,
-    "silhouette_kmedoids":0.3605205595,
-    "dbi_kmedoids":1.0413117676
+    "silhouette_kmeans":0.3990505233,
+    "dbi_kmeans":0.9390378816,
+    "silhouette_kmedoids":0.3961730356,
+    "dbi_kmedoids":0.9444759762
   },
   {
     "k":3,
-    "silhouette_kmeans":0.3749565487,
-    "dbi_kmeans":0.8191582711,
-    "silhouette_kmedoids":0.2732296219,
-    "dbi_kmedoids":1.1345532115
+    "silhouette_kmeans":0.3690938941,
+    "dbi_kmeans":0.9036827292,
+    "silhouette_kmedoids":0.3085180019,
+    "dbi_kmedoids":1.0182258073
   },
   {
     "k":4,
-    "silhouette_kmeans":0.3199693122,
-    "dbi_kmeans":0.9386042145,
-    "silhouette_kmedoids":0.3060925285,
-    "dbi_kmedoids":0.9890096899
+    "silhouette_kmeans":0.3265137759,
+    "dbi_kmeans":0.9301014296,
+    "silhouette_kmedoids":0.3043117801,
+    "dbi_kmedoids":0.9534681885
   },
   {
     "k":5,
-    "silhouette_kmeans":0.2856875733,
-    "dbi_kmeans":1.144067068,
-    "silhouette_kmedoids":0.2663111929,
-    "dbi_kmedoids":1.1339737582
+    "silhouette_kmeans":0.256730701,
+    "dbi_kmeans":1.135162464,
+    "silhouette_kmedoids":0.2617929834,
+    "dbi_kmedoids":1.0692852127
   },
   {
     "k":6,
-    "silhouette_kmeans":0.3173058853,
-    "dbi_kmeans":1.004630089,
-    "silhouette_kmedoids":0.2961971136,
-    "dbi_kmedoids":1.104132533
+    "silhouette_kmeans":0.2755323168,
+    "dbi_kmeans":1.0950481205,
+    "silhouette_kmedoids":0.2578173682,
+    "dbi_kmedoids":1.152669484
   },
   {
     "k":7,
-    "silhouette_kmeans":0.333993258,
-    "dbi_kmeans":0.9726675618,
-    "silhouette_kmedoids":0.2684010634,
-    "dbi_kmedoids":1.1111210197
+    "silhouette_kmeans":0.2652405028,
+    "dbi_kmeans":1.1339795377,
+    "silhouette_kmedoids":0.2696863313,
+    "dbi_kmedoids":1.0998802569
   },
   {
     "k":8,
-    "silhouette_kmeans":0.3217932857,
-    "dbi_kmeans":1.0455854245,
-    "silhouette_kmedoids":0.2905567562,
-    "dbi_kmedoids":1.0470072978
+    "silhouette_kmeans":0.2708062632,
+    "dbi_kmeans":1.1251777686,
+    "silhouette_kmedoids":0.2336525877,
+    "dbi_kmedoids":1.2579338494
   }
 ]

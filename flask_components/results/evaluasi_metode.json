@@ -1,12 +1,12 @@
 [
   {
     "Metode":"K-Means",
-    "Silhouette Coefficient":0.3749565487,
-    "Davies-Bouldin Index":0.8191582711
+    "Silhouette Coefficient":0.3690938941,
+    "Davies-Bouldin Index":0.9036827292
   },
   {
     "Metode":"K-Medoids",
-    "Silhouette Coefficient":0.2732296219,
-    "Davies-Bouldin Index":1.1345532115
+    "Silhouette Coefficient":0.3085180019,
+    "Davies-Bouldin Index":1.0182258073
   }
 ]

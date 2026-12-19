@@ -1,5 +1,5 @@
 {
-  "total_rows": 161,
+  "total_rows": 345,
   "columns": [
     "bps_kode_kabupaten_kota",
     "bps_nama_kabupaten_kota",
@@ -24,7 +24,7 @@
     "ipm_komposit": 0,
     "sumber_ipm": 0
   },
-  "periode": "2018-2024",
+  "periode": "2011-2025",
   "jumlah_wilayah": 23,
-  "baris_dikoreksi": 7
+  "baris_dikoreksi": 0
 }
